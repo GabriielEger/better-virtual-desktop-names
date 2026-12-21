@@ -1,0 +1,11 @@
+﻿id,windows_build,windhawk,ambiente_mods,settings,passo,esperado,observado,evidencia,status,data
+T03-01,,,,,Compilar no Windhawk; versão estável antes do release,Sem erros; guardar log e versão real,,,NOT_RUN,
+T03-02,,,,,Ativar com Explorer em execução; abrir/reabrir Win+Tab após READY,ROOT/TARGET e fitting efetivo sem falha,,,NOT_RUN,
+T03-03,,,,,Reiniciar Explorer/login com mod habilitado,READY após DLLs; primeiro Win+Tab funcional,,,NOT_RUN,
+T03-04,,,,,Criar e excluir desktops após 8 s; mouse e teclado,Todos os nomes ajustam; reciclagem sem defeito,,,NOT_RUN,
+T03-05,,,,,"Renomear cedo/tarde; colagem, IME, nomes longos",Sem perda de entrada; registrar limite efetivamente salvo,,,NOT_RUN,
+T03-06,,,,,"Alterar nomes curtos/longos, tooltip, DPI e monitor","Ajuste e tooltip coerentes, sem clipping indevido",,,NOT_RUN,
+T03-07,,,,,Alterar perfil/settings com Task View aberto,Restaurar valores antigos e aplicar novos,,,NOT_RUN,
+T03-08,,,,,Desativar com Task View aberto e durante renomeação,"Sem crash; aparência restaurada; relatar cap residual, CLEANUP e END",,,NOT_RUN,
+T03-09,,,,,"Barra de tarefas, Alt+Tab, Snap e aberturas rápidas",Sem interferência ou instabilidade observada,,,NOT_RUN,
+T03-10,,,,,Desativar durante WAITING/resolução; cache frio/quente se viável,Sem READY tardio ou execução do worker após unload,,,NOT_RUN,

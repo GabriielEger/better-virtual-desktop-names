@@ -1,0 +1,30 @@
+HISTORICAL — second-review candidate only. Selected exact lines from prior owner runtime excerpt (not continuous). Candidate 90178d3d8a9b1f7137354d7968ca1de252f327596ce7cb2b6d84fbe96ff31a3f; installed hash not independently measured. One END/READY pair, not complete two-cycle capture.
+
+15:06:08.421 43656 explorer.exe  [WH] [local@task-view-desktop-name-fixes] [3910:CleanupOwners]: TVPRO CLEANUP begin owner=3996
+15:06:08.437 43656 explorer.exe  [WH] [local@task-view-desktop-name-fixes] [3771:EndpointProc]: TVPRO CLEANUP owner=3996 callbacks=revoked restored=1
+15:06:08.438 43656 explorer.exe  [WH] [local@task-view-desktop-name-fixes] [3910:CleanupOwners]: TVPRO CLEANUP begin owner=56612
+15:06:08.439 43656 explorer.exe  [WH] [local@task-view-desktop-name-fixes] [3771:EndpointProc]: TVPRO CLEANUP owner=56612 callbacks=revoked restored=1
+15:06:09.725 43656 explorer.exe  [WH] [local@task-view-desktop-name-fixes] [4239:Wh_ModUninit]: TVPRO END discovered=288 updateErrors=0 uncleanedThreadStates=0 disposedThreadStates=2 retainedThreadStates=0
+15:06:09.766 43656 explorer.exe  [WH] [local@task-view-desktop-name-fixes] [4173:Wh_ModAfterInit]: TVPRO WAITING for shell/native modules
+15:06:09.767 43656 explorer.exe  [WH] [local@task-view-desktop-name-fixes] [3662:InstallXaml]: TVPRO HOOK Source.get_Content registered
+15:06:09.768 43656 explorer.exe  [WH] [local@task-view-desktop-name-fixes] [3662:InstallXaml]: TVPRO HOOK Source.forward.get_Content registered
+15:06:09.768 43656 explorer.exe  [WH] [local@task-view-desktop-name-fixes] [3662:InstallXaml]: TVPRO HOOK Source.forward.put_Content registered
+15:06:09.768 43656 explorer.exe  [WH] [local@task-view-desktop-name-fixes] [3662:InstallXaml]: TVPRO HOOK Root.get_Content registered
+15:06:09.768 43656 explorer.exe  [WH] [local@task-view-desktop-name-fixes] [3662:InstallXaml]: TVPRO HOOK Root.forward.get_Content registered
+15:06:09.768 43656 explorer.exe  [WH] [local@task-view-desktop-name-fixes] [3664:InstallXaml]: TVPRO CAPABILITY root=5
+15:06:09.769 43656 explorer.exe  [WH] [local@task-view-desktop-name-fixes] [4025:InstallHost]: TVPRO HOST_SYMBOL TaskViewHost::Show registered
+15:06:09.769 43656 explorer.exe  [WH] [local@task-view-desktop-name-fixes] [4025:InstallHost]: TVPRO HOST_SYMBOL XamlGamingTaskViewHost::Show registered
+15:06:09.769 43656 explorer.exe  [WH] [local@task-view-desktop-name-fixes] [4025:InstallHost]: TVPRO HOST_SYMBOL VirtualDesktopSwitcherHost::Show registered
+15:06:09.778 43656 explorer.exe  [WH] [local@task-view-desktop-name-fixes] [4099:Bootstrap]: TVPRO READY 3.0.11 xaml=5 host=3 resolve_ms=0
+15:06:12.068 43656 explorer.exe  [WH] [local@task-view-desktop-name-fixes] [3841:BeforeShow]: TVPRO SHOW_REQUEST owner=56612 epoch=2
+15:06:12.082 43656 explorer.exe  [WH] [local@task-view-desktop-name-fixes] [3329:PrimeProvedWatch]: TVPRO ROOT_WATCH_PRIMED owner=56612 attached=1 loaded=0 class=WindowsInternal.ComposableShell.Experiences.Switcher.TaskViewTimeline
+15:06:12.109 43656 explorer.exe  [WH] [local@task-view-desktop-name-fixes] [3942:ShowTaskHook]: TVPRO SESSION TaskViewHost::Show hr=0x00000000
+15:06:12.743 43656 explorer.exe  [WH] [local@task-view-desktop-name-fixes] [2616:Update]: TVPRO FIRST_FIT kind=label elapsed_ms=344
+15:06:12.743 43656 explorer.exe  [WH] [local@task-view-desktop-name-fixes] [2629:Update]: TVPRO FIT label stage=1 normal=12.00 font=12.00 chars=3 lines=1 width=199.00 cell=214.00 row=28.00 singleH=24.00 wrapH=28.00 span=1/1 left=11.00 nativeLeft=11.00 right=4.00 overflow=0 cache=0
+15:06:12.743 43656 explorer.exe  [WH] [local@task-view-desktop-name-fixes] [3100:EarlyTarget]: TVPRO EARLY_FIT route=event kind=label event=0 elapsed_ms=0
+15:06:12.790 43656 explorer.exe  [WH] [local@task-view-desktop-name-fixes] [1995:Apply]: TVPRO RENAME_LIMIT native=50 requested=256 effective=256 status=applied
+15:06:12.907 43656 explorer.exe  [WH] [local@task-view-desktop-name-fixes] [2397:Update]: TVPRO VERIFY kind=label stage=1 font=12.00 actualW=19.85 expectedW=199.00 actualH=15.96 expectedH=24.00 gridW=244.00 left=11.00 nativeLeft=11.00 trimmed=0 span=1
+15:06:12.945 43656 explorer.exe  [WH] [local@task-view-desktop-name-fixes] [2616:Update]: TVPRO FIRST_FIT kind=editor elapsed_ms=156
+15:06:12.945 43656 explorer.exe  [WH] [local@task-view-desktop-name-fixes] [2629:Update]: TVPRO FIT editor stage=1 normal=12.00 font=12.00 chars=3 lines=1 width=199.00 cell=214.00 row=28.00 singleH=24.00 wrapH=28.00 span=1/1 left=11.00 nativeLeft=11.00 right=4.00 overflow=0 cache=0
+15:07:27.532 43656 explorer.exe  [WH] [local@task-view-desktop-name-fixes] [3841:BeforeShow]: TVPRO SHOW_REQUEST owner=56612 epoch=3
+15:07:27.631 43656 explorer.exe  [WH] [local@task-view-desktop-name-fixes] [3942:ShowTaskHook]: TVPRO SESSION TaskViewHost::Show hr=0x00000000

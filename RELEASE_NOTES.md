@@ -1,0 +1,9 @@
+# Better Virtual Desktop Names 3.0.11 — PR Submission Candidate (with Smooth Anywhere Scroll)
+
+**Candidate ready for PR #8629 submission.** Includes adaptive virtual desktop name fitting (six profiles, 27 legacy settings preserved), extended rename input (256 UTF-16 code units by default), and **smooth anywhere desktop-row scrolling** (`navigation.ScrollAnywhere: true`, enabled by default) using XAML-local `UIElement::PointerWheelChanged` and `ScrollViewer::ChangeView(..., disableAnimation = false)` calibrated to `ViewportWidth` and `SPI_GETWHEELSCROLLLINES`—working over previews, empty Task View space, and while dragging a window thumbnail over the desktop row. Zero global mouse hooks, zero synthetic input, and bounded 1-second dead-owner witness fallback per R4-01. ARM64 untested.
+
+**Candidato pronto para submissão no PR #8629.** Inclui ajuste adaptativo de nomes das áreas de trabalho virtuais (seis perfis, 27 configurações legadas preservadas), limite ampliado de renomeação (256 unidades UTF-16 por padrão) e **rolagem suave da faixa de áreas de trabalho em qualquer parte da Visão de Tarefas** (`navigation.ScrollAnywhere: true`, ativo por padrão) via `UIElement::PointerWheelChanged` local do XAML e `ScrollViewer::ChangeView(..., disableAnimation = false)` calibrado por `ViewportWidth` e `SPI_GETWHEELSCROLLLINES` — funcionando sobre prévias, espaços vazios e enquanto segura/arrasta uma janela inclusive sobre os tiles. Zero ganchos globais de mouse, zero entrada sintética e fallback limitado de 1 segundo para owner morto conforme R4-01. ARM64 não testado.
+
+Validation: Official Windhawk Clang 20.1.3 compile PASS (0 errors, 0 warnings); portable C++23 tests + full Python `unittest` suite PASS; live Windows 11 Explorer multi-monitor runtime validated (`0` updateErrors, `0` uncleaned/abandoned states across 4 full unload cycles).
+
+Fonte SHA-256: `33a6b3798084679b855c2e077f47aee801aa0b1b1e3cf56457bcddbf5eb71056`.

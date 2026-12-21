@@ -1,0 +1,9 @@
+id;scenario;related_cases;status;source_sha256;evidence
+01;Criação e exclusão;E04;PASS;7c79be3a1b2002df857ae3b5eb236e0e91cfa90b6ece430f219c1ea20f6c5f0c;"owner report; no additional logs"
+02;Renomeação;E05;PASS;7c79be3a1b2002df857ae3b5eb236e0e91cfa90b6ece430f219c1ea20f6c5f0c;"owner report; no additional logs"
+03;Edição de texto;E07;PASS;7c79be3a1b2002df857ae3b5eb236e0e91cfa90b6ece430f219c1ea20f6c5f0c;"owner report; no additional logs"
+04;Configurações;E08;PASS;7c79be3a1b2002df857ae3b5eb236e0e91cfa90b6ece430f219c1ea20f6c5f0c;"owner report; no additional logs"
+05;Qualidade visual;E09 (E06 parcial: escala/monitor não discriminados);PASS;7c79be3a1b2002df857ae3b5eb236e0e91cfa90b6ece430f219c1ea20f6c5f0c;"owner report; no additional logs"
+06;Compatibilidade;E10;PASS;7c79be3a1b2002df857ae3b5eb236e0e91cfa90b6ece430f219c1ea20f6c5f0c;"owner report; no additional logs"
+07;Desativação durante edição;E11 (cenário informado);PASS;7c79be3a1b2002df857ae3b5eb236e0e91cfa90b6ece430f219c1ea20f6c5f0c;"owner report; no additional logs"
+08;Interrupção da inicialização;E12 (cenário informado);PASS;7c79be3a1b2002df857ae3b5eb236e0e91cfa90b6ece430f219c1ea20f6c5f0c;"owner report; no additional logs"

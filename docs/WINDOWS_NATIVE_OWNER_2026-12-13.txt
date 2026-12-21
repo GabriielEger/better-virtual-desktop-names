@@ -1,0 +1,25 @@
+Owner-supplied native probe log excerpt (2026-12-13). Personal paths omitted. Not independently executed here. Six source hashes compared against Probe Correction and unchanged in this candidate.
+Windows-11-10.0.26300-SP0 | AMD64 | MSVC 14.52.37025 | SDK 10.0.26100.0 | x64 | C++20
+688d6de69ea2959480b4a97a99848010989f0ecc5e730a2619d9855fef636ef8  experimental/native_event_probe.cpp
+896d02473c776cb3d2217f80b55b6afbd3d029564d0a86011c61e190ab75552d  experimental/native_event_probe.manifest
+ea1bcea474e5102e8248631dbe520d1e4396ad7633fde6ef9271da62f3a579f7  experimental/NativeElementEvents.hpp
+8651c11f7ae360f971feec599a01d520d69d6b0e32701290451eda79ec8077a3  experimental/ElementEvents.hpp
+dbbc461e329c95c7fca8a4723aff3c7e0675d523debd776c1d9df959cb52bffc  experimental/DeferredEvents.hpp
+4c8ad871568e0b846c4528503825e3f066e2cfc8721b0a9ccb560bfa70f8db8c  experimental/CallbackWitness.hpp
+exit_code=0
+BUILD_PASS exe_sha256=4846155c1aef12f61053fbd19026c63eebf15e587908b5116bfb9f10a6e944b3
+PASS N01 native subscriptions: 8 delegates
+PASS N02 Loaded and SizeChanged for both controls
+N03 label_text_passes=1 editor_text_passes=1
+PASS N03 text callbacks and deferred text work for both controls
+PASS N04 unload/reload without duplicate subscriptions
+N05 event=0 label_hresult=0x00000000 editor_hresult=0x00000000
+N05 event=1 label_hresult=0x00000000 editor_hresult=0x00000000
+N05 event=2 label_hresult=0x00000000 editor_hresult=0x00000000
+N05 event=3 label_hresult=0x00000000 editor_hresult=0x00000000
+PASS N05 synchronous owner-thread detach, HRESULTs and delegate witnesses
+PASS N06 no raw callbacks or deferred work after detach
+PASS N07 private endpoint and XAML host disposed
+PASS NATIVE EVENT PROBE (isolated process only; NOT Explorer qualification)
+exit_code=0
+RUN_PASS

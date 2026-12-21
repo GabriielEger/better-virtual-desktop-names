@@ -1,0 +1,34 @@
+Owner-supplied native evidence log, 2026-12-13.
+Relevant output transcribed verbatim; personal paths and compiler invocation omitted for privacy. No local Windows execution by assistant.
+Native XAML event probe — not Explorer, not Windhawk runtime qualification
+Windows: Windows-11-10.0.26300-SP0 | machine: AMD64
+41086a84d378117cf3ffa56225f25c5b49fd092aa49eb6c6406ace2e0fbe65ec  experimental/native_event_probe.cpp
+896d02473c776cb3d2217f80b55b6afbd3d029564d0a86011c61e190ab75552d  experimental/native_event_probe.manifest
+7ee5b5fee6d1d9f1a943afd6c209b84e1ef88fd69fece7838b8bc9eaffae08bd  experimental/NativeElementEvents.hpp
+8651c11f7ae360f971feec599a01d520d69d6b0e32701290451eda79ec8077a3  experimental/ElementEvents.hpp
+dbbc461e329c95c7fca8a4723aff3c7e0675d523debd776c1d9df959cb52bffc  experimental/DeferredEvents.hpp
+4c8ad871568e0b846c4528503825e3f066e2cfc8721b0a9ccb560bfa70f8db8c  experimental/CallbackWitness.hpp
+SDK 10.0.26100.0 cppwinrt; MSVC 14.52.37025 HostX64/x64; C++20; VsDevCmd.bat.
+native_event_probe.cpp
+
+exit_code=0
+BUILD_PASS exe_sha256=6976776ac0cd90ebebd68b2bdcea1d8ffbab42153e0962c925c0f53410988a21
+PASS N01 native subscriptions: 8 delegates
+PASS N02 Loaded and SizeChanged for both controls
+N03 early_label_text=10 early_editor_text=2
+N03 label_text_passes=1 editor_text_passes=1
+PASS N03 text callbacks and deferred text work for both controls
+PASS N04 unload/reload without duplicate subscriptions
+N05 event=0 label_hresult=0x00000000 editor_hresult=0x00000000
+N05 event=1 label_hresult=0x00000000 editor_hresult=0x00000000
+N05 event=2 label_hresult=0x00000000 editor_hresult=0x00000000
+N05 event=3 label_hresult=0x00000000 editor_hresult=0x00000000
+PASS N05 synchronous owner-thread detach, HRESULTs and delegate witnesses
+PASS N06 no raw callbacks or deferred work after detach
+PASS N07 private endpoint and XAML host disposed
+PASS NATIVE EVENT PROBE (isolated process only; NOT Explorer qualification)
+
+exit_code=0
+RUN_PASS
+
+Assistant verified all six source hashes against the Qualification Consolidated developer archive. N01–N07 PASS for these exact probe inputs, not a new integrated runtime qualification. Earlier incomplete outputs did not establish failure. No change to source or probe. Exceptional Explorer cleanup, active editing and IME, formal remaining E cases, ARM64, stable Windhawk, original screenshots and reviewer acceptance remain open.

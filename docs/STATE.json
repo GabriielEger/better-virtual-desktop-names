@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "project": "better-virtual-desktop-names",
+  "profile": "full-release",
+  "version_ssot": "src/Header.inc",
+  "version": "3.0.11",
+  "runtime_platform": "windows-only",
+  "active_gates": [
+    "tests",
+    "privacy_audit",
+    "eol_check",
+    "version_sync",
+    "workflow_lint",
+    "deterministic_build",
+    "release_packager"
+  ]
+}
