@@ -1,0 +1,15 @@
+Task View PRO 3.0.10 — settings YAML compatibility check
+Date: 2026-12-10
+
+Input: src/Settings.yaml
+
+Checks performed:
+1. Parsed the original YAML with the `#!` lines intact using PyYAML 6.0.3. The `#!` annotations are treated as YAML comments, as required for Windhawk 1.7.3 compatibility.
+2. Removed the `#! ` prefix from every marked annotation and parsed the resulting Windhawk 2.0 alpha settings YAML with PyYAML 6.0.3.
+3. Both representations parsed successfully and retained the same five top-level groups.
+4. Confirmed six `$float: true` controls and their `$min`/`$max` bounds in the Windhawk 2.0 alpha representation.
+5. The portable unit tests assert all new Windhawk 2.0 alpha annotations are marked, all six decimal defaults remain quoted strings for the 1.7.3 fallback, and contextual conditions are present.
+
+Result: PASS — legacy and Windhawk 2.0 alpha YAML parse; five groups; six decimal controls.
+
+This validates YAML structure and annotation compatibility syntax. It does not replace opening the settings editor in Windhawk 1.7.3 and 2.0 alpha on Windows.

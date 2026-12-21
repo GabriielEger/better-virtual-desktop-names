@@ -1,0 +1,7 @@
+Owner decision: retain AI-assisted comparison for draft review, R4 open. RAW public image and PR draft verified 2026-12-13.
+Owner-tested source: 7c79be3a1b2002df857ae3b5eb236e0e91cfa90b6ece430f219c1ea20f6c5f0c
+Submission source: 64e53bad57b27f3ebf9ddb2c72790cf6266a0dde8db3510e8f5ff2e8a4d3d23c
+Byte comparison: all integrated bytes outside README identical; all src except Header.inc and all experimental files identical.
+No new Windows compile/runtime or native probe run; prior evidence applies to unchanged runtime. No remote changes.
+Python unittest discovery: 101/101 PASS (14.017s).
+Explicit illustrative-draft export: PASS; byte identical.

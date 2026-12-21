@@ -1,0 +1,248 @@
+Third Review Consolidated Candidate — evidence, 2026-12-13
+Baseline Developer: 885447e53ff83de28bbcb66fea5db1fb5df380a9443042d8c2dd6bcd2b7fb443
+Baseline User: 8ee61df7200354796ab901939ae131d59f9ec51b717ef095584af4470a280e7e
+Baseline integrated source: 90178d3d8a9b1f7137354d7968ca1de252f327596ce7cb2b6d84fbe96ff31a3f
+New integrated source: 6103223eed06440327808b72dbae1b7ae9959361ecf555f811280219fa9d607d
+Original third review: 1851ecc804c2ee9da27b4d60999a108ba4f52099ce52bae9b59a62ac180063dc
+
+PASS baseline CRC and source equality, deterministic assembly, settings mapping 27/27 identical values/defaults, no old retention/prefix/unused names, unique system includes, no runtime assert. Historical probe verifier PASS for previous six inputs; not transferred.
+Preserved source modules (byte-for-byte): src/Controller.inc, src/FitEngine.hpp, src/Geometry.inc, src/HardeningPolicy.hpp, src/NativeMeasure.inc, src/Profiles.hpp, src/RenameLimitPolicy.hpp, src/StablePolicy.hpp
+Ownership.inc differs only by log prefix. Initial audit incorrectly required byte identity of Ownership.inc; corrected criterion verifies the exact log-only change.
+Inventory change including this evidence file and refreshed manifest: 12 additions, 57 modified, 0 removed, 106 unchanged.
+Added:
+docs/AI_REVIEW_PR_8629_THIRD_ORIGINAL.md
+docs/CONTACT_TASK_VIEW_CUSTOMIZER.md
+docs/SETTINGS_MIGRATION.md
+docs/THIRD_REVIEW_RESOLUTION.md
+experimental/NativeListEvents.hpp
+experimental/recovery_probe.inc
+src/RecoveryTransport.inc
+tests/test_settings_migration.py
+tests/test_third_review_evidence.py
+tools/migrate_settings.py
+tools/verify_third_review_evidence.py
+EVIDENCIAS_THIRD_REVIEW_CONSOLIDATED.txt
+Modified:
+BUILD_STATUS.md
+CHANGELOG.md
+README.md
+README.pt-BR.md
+RELEASE_NOTES.md
+START_HERE.md
+TEST_PLAN.md
+build.py
+docs/ARCHITECTURE.md
+docs/OPERATIONAL_LIMITS.md
+docs/PR_DESCRIPTION_TEMPLATE.md
+docs/PR_REVIEW_RESPONSE.md
+docs/PR_TVPRO_LOG_EXCERPT.txt
+docs/RELEASE.md
+docs/SECOND_REVIEW_CLEANUP.md
+docs/SUBMISSION_HANDOFF.md
+docs/TRACEABILITY.md
+experimental/ElementEvents.hpp
+experimental/NativeElementEvents.hpp
+experimental/README.md
+experimental/native_event_probe.cpp
+src/Config.inc
+src/EventRuntimePolicy.hpp
+src/Header.inc
+src/Lifecycle.inc
+src/NativeHooks.inc
+src/OwnerCleanup.inc
+src/OwnerEndpoint.inc
+src/Ownership.inc
+src/ProcessShutdownAudit.inc
+src/RefinementPolicy.hpp
+src/RenameLimit.inc
+src/Runtime.inc
+src/Settings.yaml
+src/Target.inc
+src/WeakTarget.inc
+task-view-desktop-name-fixes.wh.cpp
+tests/config_mock_test.cpp
+tests/event_runtime_policy_test.cpp
+tests/lifecycle_mock_test.cpp
+tests/owner_cleanup_mock_test.cpp
+tests/process_shutdown_static_test.cpp
+tests/refinement_test.cpp
+tests/settings_manifest.json
+tests/test_hardening_contract.py
+tests/test_native_event_preparation.py
+tests/test_review_runtime.py
+tests/test_second_review.py
+tests/test_second_review_evidence.py
+tests/test_settings_ux.py
+tests/test_stability_contract.py
+tests/test_submission.py
+tests/test_windows_probe_runner.py
+tools/prepare_submission.py
+tools/run_native_event_probe.py
+tools/verify_second_review_evidence.py
+MANIFEST.sha256
+
+Native input hashes (NOT_RUN):
+28dfc6bb30113e5bd3e17c52de28f2528be64d2588662823aa8b099644ef5adc  experimental/native_event_probe.cpp
+896d02473c776cb3d2217f80b55b6afbd3d029564d0a86011c61e190ab75552d  experimental/native_event_probe.manifest
+f7c6c641525fabb2d7349b96ef640122fa9d287dd97ee697a28885be58ee7da7  experimental/NativeElementEvents.hpp
+18d3d445541e3ed42f892a72947bb150da8b2d958ea61c05752daeb4b3aca6f4  experimental/ElementEvents.hpp
+dbbc461e329c95c7fca8a4723aff3c7e0675d523debd776c1d9df959cb52bffc  experimental/DeferredEvents.hpp
+4c8ad871568e0b846c4528503825e3f066e2cfc8721b0a9ccb560bfa70f8db8c  experimental/CallbackWitness.hpp
+04149caab816b9fb249e7d281a927bff125391bfd113f034cef77d656564c42b  experimental/NativeListEvents.hpp
+227b1b1d242dd84505f451f0a685cce4d8c290779f5cf2cb0c18a26abd14dfa6  experimental/recovery_probe.inc
+f8d8ee9d04ac7a5a6c95fd0de5136fb6e53691763cc4ea99e31e4aee925eed97  src/RecoveryTransport.inc
+f6407d69aac2c6c5414a17b8b75391d1418f1d4f43901d788029cf0fe274364a  src/EventRuntimePolicy.hpp
+
+Python final:
+----------------------------------------------------------------------
+Ran 121 tests in 18.267s
+
+OK
+
+C++ final (g++/clang++ -std=c++23 -Wall -Wextra -Werror -pthread -O2; sanitizers Clang -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer):
+g++ config_mock_test.cpp san=False rc=0
+PASS actual configuration adapter mock: all 27 defaults and changed values, profile precedence, clamp, invalid decimal
+
+g++ deferred_events_test.cpp san=False rc=0
+PASS deferred events: coalescing, nested drain, enqueue/update failure, retry, stop and retained delegate witness
+
+g++ element_events_test.cpp san=False rc=0
+PASS ElementEvents: owner, reverse rollback at each position, zero token, exceptions, reentrant stop, retained revocation failures, retry, idempotent detach
+
+g++ event_runtime_policy_test.cpp san=False rc=0
+PASS event runtime timing/dead-owner policy (portable only)
+
+g++ fit_engine_test.cpp san=False rc=0
+PASS: 6110 policy assertions
+
+g++ hardening_test.cpp san=False rc=0
+PASS hardening policy: 104 policy cases + 100 concurrent gate runs
+
+g++ lifecycle_mock_test.cpp san=False rc=0
+PASS lifecycle adapter mock: 20 scenarios (no Win32/XAML execution)
+
+g++ owner_cleanup_mock_test.cpp san=False rc=0
+PASS production CleanupOwners: 16 simulated owner outcomes (no Win32/XAML execution)
+
+g++ ownership_mock_test.cpp san=False rc=0
+PASS ownership/rename adapter mock: conditional restore, unknown/bound values, partial writes, retry, deferred long-input restore (no Windows runtime)
+
+g++ priority_margin_test.cpp san=False rc=0
+PASS: 58221 priority/margin combinations and targeted measurement checks
+
+g++ process_shutdown_static_test.cpp san=False rc=0
+
+g++ profile_test.cpp san=False rc=0
+PASS: 8435 profile combinations + 17 targeted checks
+
+g++ refinement_test.cpp san=False rc=0
+PASS refinement: parsing, scoped root budgets, environment stability, retry, verification, 40,970 cap-restore checks and stage classification
+
+g++ rename_limit_test.cpp san=False rc=0
+16797702 rename policy cases passed
+
+g++ stability_test.cpp san=False rc=0
+PASS: 126482 stability assertions
+
+g++ weak_target_mock_test.cpp san=False rc=0
+PASS weak-target adapter mock: direct, marshaled, expired, disconnected, failing resolution and unsupported weak source
+
+clang++ config_mock_test.cpp san=False rc=0
+PASS actual configuration adapter mock: all 27 defaults and changed values, profile precedence, clamp, invalid decimal
+
+clang++ deferred_events_test.cpp san=False rc=0
+PASS deferred events: coalescing, nested drain, enqueue/update failure, retry, stop and retained delegate witness
+
+clang++ element_events_test.cpp san=False rc=0
+PASS ElementEvents: owner, reverse rollback at each position, zero token, exceptions, reentrant stop, retained revocation failures, retry, idempotent detach
+
+clang++ event_runtime_policy_test.cpp san=False rc=0
+PASS event runtime timing/dead-owner policy (portable only)
+
+clang++ fit_engine_test.cpp san=False rc=0
+PASS: 6110 policy assertions
+
+clang++ hardening_test.cpp san=False rc=0
+PASS hardening policy: 104 policy cases + 100 concurrent gate runs
+
+clang++ lifecycle_mock_test.cpp san=False rc=0
+PASS lifecycle adapter mock: 20 scenarios (no Win32/XAML execution)
+
+clang++ owner_cleanup_mock_test.cpp san=False rc=0
+PASS production CleanupOwners: 16 simulated owner outcomes (no Win32/XAML execution)
+
+clang++ ownership_mock_test.cpp san=False rc=0
+PASS ownership/rename adapter mock: conditional restore, unknown/bound values, partial writes, retry, deferred long-input restore (no Windows runtime)
+
+clang++ priority_margin_test.cpp san=False rc=0
+PASS: 58221 priority/margin combinations and targeted measurement checks
+
+clang++ process_shutdown_static_test.cpp san=False rc=0
+
+clang++ profile_test.cpp san=False rc=0
+PASS: 8435 profile combinations + 17 targeted checks
+
+clang++ refinement_test.cpp san=False rc=0
+PASS refinement: parsing, scoped root budgets, environment stability, retry, verification, 40,970 cap-restore checks and stage classification
+
+clang++ rename_limit_test.cpp san=False rc=0
+16797702 rename policy cases passed
+
+clang++ stability_test.cpp san=False rc=0
+PASS: 126482 stability assertions
+
+clang++ weak_target_mock_test.cpp san=False rc=0
+PASS weak-target adapter mock: direct, marshaled, expired, disconnected, failing resolution and unsupported weak source
+
+clang++ owner_cleanup_mock_test.cpp san=True rc=0
+PASS production CleanupOwners: 16 simulated owner outcomes (no Win32/XAML execution)
+
+clang++ event_runtime_policy_test.cpp san=True rc=0
+PASS event runtime timing/dead-owner policy (portable only)
+
+clang++ lifecycle_mock_test.cpp san=True rc=0
+PASS lifecycle adapter mock: 20 scenarios (no Win32/XAML execution)
+
+clang++ config_mock_test.cpp san=True rc=0
+PASS actual configuration adapter mock: all 27 defaults and changed values, profile precedence, clamp, invalid decimal
+
+
+Additional Clang ASan/UBSan passes executed: deferred_events_test, element_events_test (exit 0).
+Total: 32 ordinary C++ runs, 6 sanitizer runs, 121 Python tests.
+
+Native runner exit 2: NOT_RUN: native Windows SDK and XAML runtime required.
+
+Explorer compile/runtime NOT_RUN; CI NOT_RUN. No forced Explorer fault injection; lifetime residual described in docs/THIRD_REVIEW_RESOLUTION.md. No author contact, real screenshots or remote changes. No universal unload claim.
+
+
+Probe-runner interruption handling — 2026-12-15
+- Reproduced the NTSTATUS classification with portable unit cases for unsigned 3221225786 and signed -1073741510 (`0xC000013A`).
+- Runner records `BUILD_INTERRUPTED` / `RUN_INTERRUPTED` and returns 130; it does not claim BUILD_PASS/RUN_PASS. Evidence validator rejects interrupted markers.
+- Harness-only change; integrated mod source and settings unchanged. Windows re-execution still pending.
+
+
+Cycle continuation — 2026-12-15
+- Developer-only native probe runner now classifies 0xC000013A as interruption; evidence validator rejects interrupted logs. Added regression coverage for signed/unsigned NTSTATUS representations.
+- Python contracts: 123 PASS. GCC C++23 programs: 16/16 PASS. Full GCC+Python orchestration exceeded the outer tool execution budget after C++ completion; Python suite passed separately. Combined Clang orchestration timed out during compilation; no Clang PASS claimed for this cycle.
+- Manifest and deterministic source: PASS (180 files plus manifest). New Developer archive verified (181 members); User archive verified (6 files). Both carry identical runtime source SHA-256 420707df2ee049b9139ddc103868aba1f46ed45ec17368be289387c1e18e3158.
+- No mod runtime, settings, or public README changes. No Windows probe rerun, no Explorer test, no CI, and no remote GitHub writes.
+
+
+Native event probe rerun — PASS — 2026-12-15
+- Exact candidate integrated source SHA-256 remains 420707df2ee049b9139ddc103868aba1f46ed45ec17368be289387c1e18e3158; no runtime source edits in this evidence-only cycle.
+- Windows 11 build 26300.0 AMD64; MSVC 14.52.37025; C++20; C++/WinRT SDK 10.0.26100.0; target x64.
+- All ten probe input hashes match the packaged candidate (10/10).
+- BUILD_PASS; executable SHA-256 0eb8249f9ab92b710b9d2adfd1c5b519f31abe26170ada423cdd311977868770.
+- N01–N10 PASS; delivery fence PASS; N05 has four event readbacks, each label/editor HRESULT S_OK (eight successful removals); both exit codes 0; RUN_PASS.
+- Full user-supplied log preserved in evidence/NATIVE_EVENT_PROBE_PASS_2026-12-15.txt; SHA-256 d699974a9ac7d5cafed2200a98256a00c33481dd793ed133f87d4576e875c390. Probe-only check_probe() accepted the log.
+- Scope: isolated process only, explicitly not Explorer or Windhawk runtime qualification. The prior interrupted attempt remains preserved as historical evidence and is superseded for the native-probe gate.
+- Still pending: complete current Windhawk runtime log/two-cycle validation; RAW URLs for original captures; actual Task View Customizer author contact; explicit maintainer decision/rationale on live delegates after owner death; PR update, fresh CI and AI review. No remote action.
+
+Portable regression rerun — 15/12/2026
+- GCC C++23 (`-O2 -Wall -Wextra -Werror -pthread`): 16/16 C++ programs PASS; exact integrated source preflight passed. Detailed summary: evidence/PORTABLE_REGRESSION_2026-12-15.txt.
+- Python unittest: 123/123 PASS, 15.572 s. Detailed record: evidence/PYTHON_REGRESSION_2026-12-15.txt.
+- Scope is portable policy/mock/contract/package testing only. No Win32/XAML/Explorer runtime, no Clang/sanitizer, no new CI.
+
+
+## Supersession — 17/12/2026
+The full Windhawk log for `420707df…` has been received. It does not pass the strict gate (17 empty dead owners misclassified in the first END; second END clean). See `docs/WINDOWS_RUNTIME_INTAKE_2026-12-17.md`. Current integrated source `1dc35efb20c31fcb30330ac1de659fe6f517170021403c27f4caf01eb6a916e7`; native probe inputs unchanged; focused retest pending. Earlier statements about the missing predecessor log are historical.

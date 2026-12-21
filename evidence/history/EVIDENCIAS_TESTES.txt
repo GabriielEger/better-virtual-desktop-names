@@ -1,0 +1,146 @@
+Clean extraction verification of the 3.0.10 distribution — 10/12/2026
+No Windows runtime tests executed.
+
+PASS exact integrated source; no files regenerated.
+$ g++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /tmp/tvfinal.BSTr7X/TaskView_PRO_3.0.10_Entrega_Publicacao/tests/config_mock_test.cpp -o /tmp/tvpro-tests-eswkk3s7/config_mock_test
+$ /tmp/tvpro-tests-eswkk3s7/config_mock_test
+PASS actual configuration adapter mock: all 27 defaults and changed values, profile precedence, clamp, invalid decimal
+$ g++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /tmp/tvfinal.BSTr7X/TaskView_PRO_3.0.10_Entrega_Publicacao/tests/fit_engine_test.cpp -o /tmp/tvpro-tests-eswkk3s7/fit_engine_test
+$ /tmp/tvpro-tests-eswkk3s7/fit_engine_test
+PASS: 6110 policy assertions
+$ g++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /tmp/tvfinal.BSTr7X/TaskView_PRO_3.0.10_Entrega_Publicacao/tests/hardening_test.cpp -o /tmp/tvpro-tests-eswkk3s7/hardening_test
+$ /tmp/tvpro-tests-eswkk3s7/hardening_test
+PASS hardening policy: 104 policy cases + 100 concurrent gate runs
+$ g++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /tmp/tvfinal.BSTr7X/TaskView_PRO_3.0.10_Entrega_Publicacao/tests/lifecycle_mock_test.cpp -o /tmp/tvpro-tests-eswkk3s7/lifecycle_mock_test
+$ /tmp/tvpro-tests-eswkk3s7/lifecycle_mock_test
+PASS lifecycle adapter mock: 11 scenarios (no Win32/XAML execution)
+$ g++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /tmp/tvfinal.BSTr7X/TaskView_PRO_3.0.10_Entrega_Publicacao/tests/ownership_mock_test.cpp -o /tmp/tvpro-tests-eswkk3s7/ownership_mock_test
+$ /tmp/tvpro-tests-eswkk3s7/ownership_mock_test
+PASS ownership/rename adapter mock: conditional restore, unknown/bound values, partial writes, retry, deferred long-input restore (no Windows runtime)
+$ g++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /tmp/tvfinal.BSTr7X/TaskView_PRO_3.0.10_Entrega_Publicacao/tests/priority_margin_test.cpp -o /tmp/tvpro-tests-eswkk3s7/priority_margin_test
+$ /tmp/tvpro-tests-eswkk3s7/priority_margin_test
+PASS: 58221 priority/margin combinations and targeted measurement checks
+$ g++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /tmp/tvfinal.BSTr7X/TaskView_PRO_3.0.10_Entrega_Publicacao/tests/process_shutdown_static_test.cpp -o /tmp/tvpro-tests-eswkk3s7/process_shutdown_static_test
+$ /tmp/tvpro-tests-eswkk3s7/process_shutdown_static_test
+$ g++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /tmp/tvfinal.BSTr7X/TaskView_PRO_3.0.10_Entrega_Publicacao/tests/profile_test.cpp -o /tmp/tvpro-tests-eswkk3s7/profile_test
+$ /tmp/tvpro-tests-eswkk3s7/profile_test
+PASS: 8435 profile combinations + 17 targeted checks
+$ g++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /tmp/tvfinal.BSTr7X/TaskView_PRO_3.0.10_Entrega_Publicacao/tests/refinement_test.cpp -o /tmp/tvpro-tests-eswkk3s7/refinement_test
+$ /tmp/tvpro-tests-eswkk3s7/refinement_test
+PASS refinement: parsing, environment stability, retry, verification, 40,970 cap-restore checks and stage classification
+$ g++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /tmp/tvfinal.BSTr7X/TaskView_PRO_3.0.10_Entrega_Publicacao/tests/rename_limit_test.cpp -o /tmp/tvpro-tests-eswkk3s7/rename_limit_test
+$ /tmp/tvpro-tests-eswkk3s7/rename_limit_test
+16797702 rename policy cases passed
+$ g++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /tmp/tvfinal.BSTr7X/TaskView_PRO_3.0.10_Entrega_Publicacao/tests/stability_test.cpp -o /tmp/tvpro-tests-eswkk3s7/stability_test
+$ /tmp/tvpro-tests-eswkk3s7/stability_test
+PASS: 126482 stability assertions
+$ g++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /tmp/tvfinal.BSTr7X/TaskView_PRO_3.0.10_Entrega_Publicacao/tests/weak_target_mock_test.cpp -o /tmp/tvpro-tests-eswkk3s7/weak_target_mock_test
+$ /tmp/tvpro-tests-eswkk3s7/weak_target_mock_test
+PASS weak-target adapter mock: direct, marshaled, expired, disconnected, failing resolution and unsupported weak source
+$ clang++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /tmp/tvfinal.BSTr7X/TaskView_PRO_3.0.10_Entrega_Publicacao/tests/config_mock_test.cpp -o /tmp/tvpro-tests-eswkk3s7/config_mock_test
+$ /tmp/tvpro-tests-eswkk3s7/config_mock_test
+PASS actual configuration adapter mock: all 27 defaults and changed values, profile precedence, clamp, invalid decimal
+$ clang++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /tmp/tvfinal.BSTr7X/TaskView_PRO_3.0.10_Entrega_Publicacao/tests/fit_engine_test.cpp -o /tmp/tvpro-tests-eswkk3s7/fit_engine_test
+$ /tmp/tvpro-tests-eswkk3s7/fit_engine_test
+PASS: 6110 policy assertions
+$ clang++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /tmp/tvfinal.BSTr7X/TaskView_PRO_3.0.10_Entrega_Publicacao/tests/hardening_test.cpp -o /tmp/tvpro-tests-eswkk3s7/hardening_test
+$ /tmp/tvpro-tests-eswkk3s7/hardening_test
+PASS hardening policy: 104 policy cases + 100 concurrent gate runs
+$ clang++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /tmp/tvfinal.BSTr7X/TaskView_PRO_3.0.10_Entrega_Publicacao/tests/lifecycle_mock_test.cpp -o /tmp/tvpro-tests-eswkk3s7/lifecycle_mock_test
+$ /tmp/tvpro-tests-eswkk3s7/lifecycle_mock_test
+PASS lifecycle adapter mock: 11 scenarios (no Win32/XAML execution)
+$ clang++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /tmp/tvfinal.BSTr7X/TaskView_PRO_3.0.10_Entrega_Publicacao/tests/ownership_mock_test.cpp -o /tmp/tvpro-tests-eswkk3s7/ownership_mock_test
+$ /tmp/tvpro-tests-eswkk3s7/ownership_mock_test
+PASS ownership/rename adapter mock: conditional restore, unknown/bound values, partial writes, retry, deferred long-input restore (no Windows runtime)
+$ clang++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /tmp/tvfinal.BSTr7X/TaskView_PRO_3.0.10_Entrega_Publicacao/tests/priority_margin_test.cpp -o /tmp/tvpro-tests-eswkk3s7/priority_margin_test
+$ /tmp/tvpro-tests-eswkk3s7/priority_margin_test
+PASS: 58221 priority/margin combinations and targeted measurement checks
+$ clang++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /tmp/tvfinal.BSTr7X/TaskView_PRO_3.0.10_Entrega_Publicacao/tests/process_shutdown_static_test.cpp -o /tmp/tvpro-tests-eswkk3s7/process_shutdown_static_test
+$ /tmp/tvpro-tests-eswkk3s7/process_shutdown_static_test
+$ clang++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /tmp/tvfinal.BSTr7X/TaskView_PRO_3.0.10_Entrega_Publicacao/tests/profile_test.cpp -o /tmp/tvpro-tests-eswkk3s7/profile_test
+$ /tmp/tvpro-tests-eswkk3s7/profile_test
+PASS: 8435 profile combinations + 17 targeted checks
+$ clang++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /tmp/tvfinal.BSTr7X/TaskView_PRO_3.0.10_Entrega_Publicacao/tests/refinement_test.cpp -o /tmp/tvpro-tests-eswkk3s7/refinement_test
+$ /tmp/tvpro-tests-eswkk3s7/refinement_test
+PASS refinement: parsing, environment stability, retry, verification, 40,970 cap-restore checks and stage classification
+$ clang++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /tmp/tvfinal.BSTr7X/TaskView_PRO_3.0.10_Entrega_Publicacao/tests/rename_limit_test.cpp -o /tmp/tvpro-tests-eswkk3s7/rename_limit_test
+$ /tmp/tvpro-tests-eswkk3s7/rename_limit_test
+16797702 rename policy cases passed
+$ clang++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /tmp/tvfinal.BSTr7X/TaskView_PRO_3.0.10_Entrega_Publicacao/tests/stability_test.cpp -o /tmp/tvpro-tests-eswkk3s7/stability_test
+$ /tmp/tvpro-tests-eswkk3s7/stability_test
+PASS: 126482 stability assertions
+$ clang++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /tmp/tvfinal.BSTr7X/TaskView_PRO_3.0.10_Entrega_Publicacao/tests/weak_target_mock_test.cpp -o /tmp/tvpro-tests-eswkk3s7/weak_target_mock_test
+$ /tmp/tvpro-tests-eswkk3s7/weak_target_mock_test
+PASS weak-target adapter mock: direct, marshaled, expired, disconnected, failing resolution and unsupported weak source
+$ /opt/pyvenv/bin/python -m unittest discover -s tests -p test_*.py -v
+test_duplicate_definitions_rejected (test_assembly.AssemblyTests.test_duplicate_definitions_rejected) ... ok
+test_generated_file (test_assembly.AssemblyTests.test_generated_file) ... ok
+test_runner_rejects_stale_source_without_rewriting (test_assembly.AssemblyTests.test_runner_rejects_stale_source_without_rewriting) ... ok
+test_wrong_shutdown_type_rejected (test_assembly.AssemblyTests.test_wrong_shutdown_type_rejected) ... ok
+test_bootstrap (test_hardening_contract.Hardening.test_bootstrap) ... ok
+test_official_symbols (test_hardening_contract.Hardening.test_official_symbols) ... ok
+test_restore_is_truthful (test_hardening_contract.Hardening.test_restore_is_truthful) ... ok
+test_settings (test_hardening_contract.Hardening.test_settings) ... ok
+test_snapshots (test_hardening_contract.Hardening.test_snapshots) ... ok
+test_all_27_settings_defaults_and_reads (test_preservation.Preservation.test_all_27_settings_defaults_and_reads) ... ok
+test_native_behavior_modules_token_equal (test_preservation.Preservation.test_native_behavior_modules_token_equal) ... ok
+test_heap_owned_ui_state_is_explicitly_released_on_normal_unload (test_process_shutdown_contract.ProcessShutdownContract.test_heap_owned_ui_state_is_explicitly_released_on_normal_unload) ... ok
+test_no_nontrivial_global_owners_or_std_thread (test_process_shutdown_contract.ProcessShutdownContract.test_no_nontrivial_global_owners_or_std_thread) ... ok
+test_process_exit_contract_is_documented (test_process_shutdown_contract.ProcessShutdownContract.test_process_exit_contract_is_documented) ... ok
+test_static_storage_audit_is_compiled_into_the_mod (test_process_shutdown_contract.ProcessShutdownContract.test_static_storage_audit_is_compiled_into_the_mod) ... ok
+test_bounded_hstring (test_rc_contract.ReleaseCandidate.test_bounded_hstring) ... ok
+test_close_and_budget (test_rc_contract.ReleaseCandidate.test_close_and_budget) ... ok
+test_settings_cap_isolation (test_rc_contract.ReleaseCandidate.test_settings_cap_isolation) ... ok
+test_settings_lifetime_and_bootstrap (test_rc_contract.ReleaseCandidate.test_settings_lifetime_and_bootstrap) ... ok
+test_terminal_readback (test_rc_contract.ReleaseCandidate.test_terminal_readback) ... ok
+test_weak_release_and_checked_resolution (test_rc_contract.ReleaseCandidate.test_weak_release_and_checked_resolution) ... ok
+test_bilingual_manual_explains_scope_and_limits (test_readme_quality.ReadmeQuality.test_bilingual_manual_explains_scope_and_limits) ... ok
+test_embedded_readme_is_user_facing (test_readme_quality.ReadmeQuality.test_embedded_readme_is_user_facing) ... ok
+test_technical_diagnostics_are_separated (test_readme_quality.ReadmeQuality.test_technical_diagnostics_are_separated) ... ok
+test_environment_not_render_feedback (test_refinement_contract.Refinement.test_environment_not_render_feedback) ... ok
+test_long_text_limits (test_refinement_contract.Refinement.test_long_text_limits) ... ok
+test_readback_revision_and_tooltip (test_refinement_contract.Refinement.test_readback_revision_and_tooltip) ... ok
+test_rename_input_and_ime (test_refinement_contract.Refinement.test_rename_input_and_ime) ... ok
+test_scope_and_native_width_only (test_refinement_contract.Refinement.test_scope_and_native_width_only) ... ok
+test_value_ownership (test_refinement_contract.Refinement.test_value_ownership) ... ok
+test_archive_extra_and_modified_content (test_release_package.ReleasePackage.test_archive_extra_and_modified_content) ... ok
+test_archive_rejects_special_members_even_with_matching_payload (test_release_package.ReleasePackage.test_archive_rejects_special_members_even_with_matching_payload) ... ok
+test_case_insensitive_name_collision (test_release_package.ReleasePackage.test_case_insensitive_name_collision) ... ok
+test_manifest_complete_and_cache_excluded (test_release_package.ReleasePackage.test_manifest_complete_and_cache_excluded) ... ok
+test_manifest_detects_changed_missing_and_extra_files (test_release_package.ReleasePackage.test_manifest_detects_changed_missing_and_extra_files) ... ok
+test_real_integrated_source_matches (test_release_package.ReleasePackage.test_real_integrated_source_matches) ... ok
+test_reject_archive_inside_project (test_release_package.ReleasePackage.test_reject_archive_inside_project) ... ok
+test_reproducible_archive_and_no_overwrite (test_release_package.ReleasePackage.test_reproducible_archive_and_no_overwrite) ... ok
+test_opt_in (test_rename_contract.RenameContract.test_opt_in) ... ok
+test_ownership (test_rename_contract.RenameContract.test_ownership) ... ok
+test_scope (test_rename_contract.RenameContract.test_scope) ... ok
+test_decimal_controls_have_explicit_bounds (test_settings_ux.SettingsUX.test_decimal_controls_have_explicit_bounds) ... ok
+test_decimal_defaults_remain_strings_for_1_7_3_fallback (test_settings_ux.SettingsUX.test_decimal_defaults_remain_strings_for_1_7_3_fallback) ... ok
+test_new_windhawk_annotations_are_legacy_marked (test_settings_ux.SettingsUX.test_new_windhawk_annotations_are_legacy_marked) ... ok
+test_only_contextually_irrelevant_controls_are_hidden (test_settings_ux.SettingsUX.test_only_contextually_irrelevant_controls_are_hidden) ... ok
+test_discovery_not_rearmed_by_text (test_stability_contract.Contract.test_discovery_not_rearmed_by_text) ... ok
+test_fit_metrics_and_readback (test_stability_contract.Contract.test_fit_metrics_and_readback) ... ok
+test_geometry_frozen (test_stability_contract.Contract.test_geometry_frozen) ... ok
+test_idle_gate (test_stability_contract.Contract.test_idle_gate) ... ok
+test_no_parent_writes (test_stability_contract.Contract.test_no_parent_writes) ... ok
+test_version (test_stability_contract.Contract.test_version) ... ok
+test_author_line_splice_rejected (test_submission.Submission.test_author_line_splice_rejected) ... ok
+test_author_override (test_submission.Submission.test_author_override) ... ok
+test_author_rejects_unicode_line_separator (test_submission.Submission.test_author_rejects_unicode_line_separator) ... ok
+test_cli_requires_evidence_and_never_overwrites (test_submission.Submission.test_cli_requires_evidence_and_never_overwrites) ... ok
+test_only_metadata_changed (test_submission.Submission.test_only_metadata_changed) ... ok
+test_reject_invalid (test_submission.Submission.test_reject_invalid) ... ok
+test_screenshot_invalid_urls (test_submission.Submission.test_screenshot_invalid_urls) ... ok
+test_screenshot_only_modifies_embedded_readme (test_submission.Submission.test_screenshot_only_modifies_embedded_readme) ... ok
+test_actual_pass_requires_fields (test_windows_record.WindowsRecord.test_actual_pass_requires_fields) ... ok
+test_blocked_requires_reason_and_date (test_windows_record.WindowsRecord.test_blocked_requires_reason_and_date) ... ok
+test_does_not_allow_deleting_test (test_windows_record.WindowsRecord.test_does_not_allow_deleting_test) ... ok
+test_does_not_allow_duplicate_or_changed_criteria (test_windows_record.WindowsRecord.test_does_not_allow_duplicate_or_changed_criteria) ... ok
+test_invalid_status (test_windows_record.WindowsRecord.test_invalid_status) ... ok
+test_unexecuted_baseline (test_windows_record.WindowsRecord.test_unexecuted_baseline) ... ok
+
+----------------------------------------------------------------------
+Ran 65 tests in 4.091s
+
+OK
+PASS portable suite. Windows runtime is outside this runner; see TEST_PLAN.md for the accepted status and regression matrix.

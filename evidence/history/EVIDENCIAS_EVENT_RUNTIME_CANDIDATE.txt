@@ -1,0 +1,203 @@
+Event Runtime Candidate — 2026-12-13
+Baseline both ZIP CRC, User SHA256SUMS, matching T03 SHA256 and six probe files: PASS.
+Owner evidence: A 7/7, B 10/10; UX-01 FAIL separately. Windows integrated x64/ARM64 NOT_RUN.
+15 portable C++ programs per compiler; initial 27/30 PASS, 3 failures in obsolete test mock definitions corrected, all affected retests PASS; final 30/30 across GCC/Clang. Four directed ASan/UBSan programs PASS. Not actual Explorer or WinRT compilation.
+Integrated source 3408 -> 3868 lines. Settings.yaml unchanged.
+Cleanup may block if owner cannot acknowledge; release blocked pending Windows and robust failure handling.
+--- Python final ---
+...............................................................................................
+----------------------------------------------------------------------
+Ran 95 tests in 9.112s
+
+OK
+--- C++ initial run (includes corrected failures) ---
+g++ config_mock_test.cpp: PASS
+PASS actual configuration adapter mock: all 27 defaults and changed values, profile precedence, clamp, invalid decimal
+
+g++ deferred_events_test.cpp: PASS
+PASS deferred events: coalescing, nested drain, enqueue/update failure, retry, stop and retained delegate witness
+
+g++ element_events_test.cpp: PASS
+PASS ElementEvents: owner, reverse rollback at each position, zero token, exceptions, reentrant stop, retained revocation failures, retry, idempotent detach
+
+g++ event_runtime_policy_test.cpp: PASS
+PASS event runtime timing/dead-owner policy (portable only)
+
+g++ fit_engine_test.cpp: PASS
+PASS: 6110 policy assertions
+
+g++ hardening_test.cpp: PASS
+PASS hardening policy: 104 policy cases + 100 concurrent gate runs
+
+g++ lifecycle_mock_test.cpp: PASS
+PASS lifecycle adapter mock: 16 scenarios (no Win32/XAML execution)
+
+g++ ownership_mock_test.cpp: PASS
+PASS ownership/rename adapter mock: conditional restore, unknown/bound values, partial writes, retry, deferred long-input restore (no Windows runtime)
+
+g++ priority_margin_test.cpp: PASS
+PASS: 58221 priority/margin combinations and targeted measurement checks
+
+g++ process_shutdown_static_test.cpp: FAIL
+In file included from tests/process_shutdown_static_test.cpp:31:
+tests/../src/ProcessShutdownAudit.inc:43:28: error: ‘endpointInstance’ is not a member of ‘tv3’
+   43 | TV3_ASSERT_TRIVIAL_STORAGE(endpointInstance);
+      |                            ^~~~~~~~~~~~~~~~
+tests/../src/ProcessShutdownAudit.inc:10:66: note: in definition of macro ‘TV3_ASSERT_TRIVIAL_STORAGE’
+   10 |     static_assert(std::is_trivially_destructible_v<decltype(tv3::name)>,      \
+      |                                                                  ^~~~
+tests/../src/ProcessShutdownAudit.inc:43:28: error: ‘endpointInstance’ is not a member of ‘tv3’
+   43 | TV3_ASSERT_TRIVIAL_STORAGE(endpointInstance);
+      |                            ^~~~~~~~~~~~~~~~
+tests/../src/ProcessShutdownAudit.inc:10:66: note: in definition of macro ‘TV3_ASSERT_TRIVIAL_STORAGE’
+   10 |     static_assert(std::is_trivially_destructible_v<decltype(tv3::name)>,      \
+      |                                                                  ^~~~
+tests/../src/ProcessShutdownAudit.inc:10:71: error: template argument 1 is invalid
+   10 |     static_assert(std::is_trivially_destructible_v<decltype(tv3::name)>,      \
+      |                                                                       ^
+tests/../src/ProcessShutdownAudit.inc:43:1: note: in expansion of macro ‘TV3_ASSERT_TRIVIAL_STORAGE’
+   43 | TV3_ASSERT_TRIVIAL_STORAGE(endpointInstance);
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~
+tests/../src/ProcessShutdownAudit.inc:44:28: error: ‘endpointAtom’ is not a member of ‘tv3’
+   44 | TV3_ASSERT_TRIVIAL_STORAGE(endpointAtom);
+      |                            ^~~~~~~~~~~~
+tests/../src/ProcessShutdownAudit.inc:10:66: note: in definition of macro ‘TV3_ASSERT_TRIVIAL_STORAGE’
+   10 |     static_assert(std::is_trivially_destructible_v<decltype(tv3::name)>,      \
+      |                                                                  ^~~~
+tests/../src/ProcessShutdownAudit.inc:44:28: error: ‘endpointAtom’ is not a member of ‘tv3’
+   44 | TV3_ASSERT_TRIVIAL_STORAGE(endpointAtom);
+      |                            ^~~~~~~~~~~~
+tests/../src/ProcessShutdownAudit.inc:10:66: note: in definition of macro ‘TV3_ASSERT_TRIVIAL_STORAGE’
+   10 |     static_assert(std::is_trivially_destructible_v<decltype(tv3::name)>,      \
+      |                                                                  ^~~~
+tests/../src/ProcessShutdownAudit.inc:10:71: error: template argument 1 is invalid
+   10 |     static_assert(std::is_trivially_destructible_v<decltype(tv3::name)>,      \
+      |                                                                       ^
+tests/../src/ProcessShutdownAudit.inc:44:1: note: in expansion of macro ‘TV3_ASSERT_TRIVIAL_STORAGE’
+   44 | TV3_ASSERT_TRIVIAL_STORAGE(endpointAtom);
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~
+
+g++ profile_test.cpp: PASS
+PASS: 8435 profile combinations + 17 targeted checks
+
+g++ refinement_test.cpp: PASS
+PASS refinement: parsing, scoped root budgets, environment stability, retry, verification, 40,970 cap-restore checks and stage classification
+
+g++ rename_limit_test.cpp: PASS
+16797702 rename policy cases passed
+
+g++ stability_test.cpp: PASS
+PASS: 126482 stability assertions
+
+g++ weak_target_mock_test.cpp: PASS
+PASS weak-target adapter mock: direct, marshaled, expired, disconnected, failing resolution and unsupported weak source
+
+clang++ config_mock_test.cpp: PASS
+PASS actual configuration adapter mock: all 27 defaults and changed values, profile precedence, clamp, invalid decimal
+
+clang++ deferred_events_test.cpp: PASS
+PASS deferred events: coalescing, nested drain, enqueue/update failure, retry, stop and retained delegate witness
+
+clang++ element_events_test.cpp: PASS
+PASS ElementEvents: owner, reverse rollback at each position, zero token, exceptions, reentrant stop, retained revocation failures, retry, idempotent detach
+
+clang++ event_runtime_policy_test.cpp: PASS
+PASS event runtime timing/dead-owner policy (portable only)
+
+clang++ fit_engine_test.cpp: PASS
+PASS: 6110 policy assertions
+
+clang++ hardening_test.cpp: PASS
+PASS hardening policy: 104 policy cases + 100 concurrent gate runs
+
+clang++ lifecycle_mock_test.cpp: FAIL
+tests/lifecycle_mock_test.cpp:19:16: error: unused variable 'WM_NULL' [-Werror,-Wunused-const-variable]
+   19 | constexpr UINT WM_NULL=0,WM_KEYFIRST=0x100,WM_KEYLAST=0x109,WM_PASTE=0x302,WM_CUT=0x300,WM_IME_STARTCOMPOSITION=0x10d,WM_IME_COMPOSITION=0x10f,WM_IME_ENDCOMPOSITION=0x10e,WM_LBUTTONUP=0x202,WM_KILLFOCUS=8,WM_DISPLAYCHANGE=0x7e,WM_DPICHANGED=0x2e0;
+      |                ^~~~~~~
+tests/lifecycle_mock_test.cpp:19:26: error: unused variable 'WM_KEYFIRST' [-Werror,-Wunused-const-variable]
+   19 | constexpr UINT WM_NULL=0,WM_KEYFIRST=0x100,WM_KEYLAST=0x109,WM_PASTE=0x302,WM_CUT=0x300,WM_IME_STARTCOMPOSITION=0x10d,WM_IME_COMPOSITION=0x10f,WM_IME_ENDCOMPOSITION=0x10e,WM_LBUTTONUP=0x202,WM_KILLFOCUS=8,WM_DISPLAYCHANGE=0x7e,WM_DPICHANGED=0x2e0;
+      |                          ^~~~~~~~~~~
+tests/lifecycle_mock_test.cpp:19:44: error: unused variable 'WM_KEYLAST' [-Werror,-Wunused-const-variable]
+   19 | constexpr UINT WM_NULL=0,WM_KEYFIRST=0x100,WM_KEYLAST=0x109,WM_PASTE=0x302,WM_CUT=0x300,WM_IME_STARTCOMPOSITION=0x10d,WM_IME_COMPOSITION=0x10f,WM_IME_ENDCOMPOSITION=0x10e,WM_LBUTTONUP=0x202,WM_KILLFOCUS=8,WM_DISPLAYCHANGE=0x7e,WM_DPICHANGED=0x2e0;
+      |                                            ^~~~~~~~~~
+tests/lifecycle_mock_test.cpp:19:61: error: unused variable 'WM_PASTE' [-Werror,-Wunused-const-variable]
+   19 | constexpr UINT WM_NULL=0,WM_KEYFIRST=0x100,WM_KEYLAST=0x109,WM_PASTE=0x302,WM_CUT=0x300,WM_IME_STARTCOMPOSITION=0x10d,WM_IME_COMPOSITION=0x10f,WM_IME_ENDCOMPOSITION=0x10e,WM_LBUTTONUP=0x202,WM_KILLFOCUS=8,WM_DISPLAYCHANGE=0x7e,WM_DPICHANGED=0x2e0;
+      |                                                             ^~~~~~~~
+tests/lifecycle_mock_test.cpp:19:76: error: unused variable 'WM_CUT' [-Werror,-Wunused-const-variable]
+   19 | constexpr UINT WM_NULL=0,WM_KEYFIRST=0x100,WM_KEYLAST=0x109,WM_PASTE=0x302,WM_CUT=0x300,WM_IME_STARTCOMPOSITION=0x10d,WM_IME_COMPOSITION=0x10f,WM_IME_ENDCOMPOSITION=0x10e,WM_LBUTTONUP=0x202,WM_KILLFOCUS=8,WM_DISPLAYCHANGE=0x7e,WM_DPICHANGED=0x2e0;
+      |                                                                            ^~~~~~
+tests/lifecycle_mock_test.cpp:19:89: error: unused variable 'WM_IME_STARTCOMPOSITION' [-Werror,-Wunused-const-variable]
+   19 | constexpr UINT WM_NULL=0,WM_KEYFIRST=0x100,WM_KEYLAST=0x109,WM_PASTE=0x302,WM_CUT=0x300,WM_IME_STARTCOMPOSITION=0x10d,WM_IME_COMPOSITION=0x10f,WM_IME_ENDCOMPOSITION=0x10e,WM_LBUTTONUP=0x202,WM_KILLFOCUS=8,WM_DISPLAYCHANGE=0x7e,WM_DPICHANGED=0x2e0;
+      |                                                                                         ^~~~~~~~~~~~~~~~~~~~~~~
+tests/lifecycle_mock_test.cpp:19:119: error: unused variable 'WM_IME_COMPOSITION' [-Werror,-Wunused-const-variable]
+   19 | constexpr UINT WM_NULL=0,WM_KEYFIRST=0x100,WM_KEYLAST=0x109,WM_PASTE=0x302,WM_CUT=0x300,WM_IME_STARTCOMPOSITION=0x10d,WM_IME_COMPOSITION=0x10f,WM_IME_ENDCOMPOSITION=0x10e,WM_LBUTTONUP=0x202,WM_KILLFOCUS=8,WM_DISPLAYCHANGE=0x7e,WM_DPICHANGED=0x2e0;
+      |                                                                                                                       ^~~~~~~~~~~~~~~~~~
+tests/lifecycle_mock_test.cpp:19:144: error: unused variable 'WM_IME_ENDCOMPOSITION' [-Werror,-Wunused-const-variable]
+   19 | constexpr UINT WM_NULL=0,WM_KEYFIRST=0x100,WM_KEYLAST=0x109,WM_PASTE=0x302,WM_CUT=0x300,WM_IME_STARTCOMPOSITION=0x10d,WM_IME_COMPOSITION=0x10f,WM_IME_ENDCOMPOSITION=0x10e,WM_LBUTTONUP=0x202,WM_KILLFOCUS=8,WM_DISPLAYCHANGE=0x7e,WM_DPICHANGED=0x2e0;
+      |                                                                                                                                                ^~~~~~~~~~~~~~~~~~~~~
+tests/lifecycle_mock_test.cpp:19:172: error: unused variable 'WM_LBUTTONUP' [-Werror,-Wunused-const-variable]
+   19 | constexpr UINT WM_NULL=0,WM_KEYFIRST=0x100,WM_KEYLAST=0x109,WM_PASTE=0x302,WM_CUT=0x300,WM_IME_STARTCOMPOSITION=0x10d,WM_IME_COMPOSITION=0x10f,WM_IME_ENDCOMPOSITION=0x10e,WM_LBUTTONUP=0x202,WM_KILLFOCUS=8,WM_DISPLAYCHANGE=0x7e,WM_DPICHANGED=0x2e0;
+      |                                                                                                                                                                            ^~~~~~~~~~~~
+tests/lifecycle_mock_test.cpp:19:191: error: unused variable 'WM_KILLFOCUS' [-Werror,-Wunused-const-variable]
+   19 | constexpr UINT WM_NULL=0,WM_KEYFIRST=0x100,WM_KEYLAST=0x109,WM_PASTE=0x302,WM_CUT=0x300,WM_IME_STARTCOMPOSITION=0x10d,WM_IME_COMPOSITION=0x10f,WM_IME_ENDCOMPOSITION=0x10e,WM_LBUTTONUP=0x202,WM_KILLFOCUS=8,WM_DISPLAYCHANGE=0x7e,WM_DPICHANGED=0x2e0;
+      |                                                                                                                                                                                               ^~~~~~~~~~~~
+tests/lifecycle_mock_test.cpp:19:206: error: unused variable 'WM_DISPLAYCHANGE' [-Werror,-Wunused-const-variable]
+   19 | constexpr UINT WM_NULL=0,WM_KEYFIRST=0x100,WM_KEYLAST=0x109,WM_PASTE=0x302,WM_CUT=0x300,WM_IME_STARTCOMPOSITION=0x10d,WM_IME_COMPOSITION=0x10f,WM_IME_ENDCOMPOSITION=0x10e,WM_LBUTTONUP=0x202,WM_KILLFOCUS=8,WM_DISPLAYCHANGE=0x7e,WM_DPICHANGED=0x2e0;
+      |                                                                                                                                                                                                              ^~~~~~~~~~~~~~~~
+tests/lifecycle_mock_test.cpp:19:228: error: unused variable 'WM_DPICHANGED' [-Werror,-Wunused-const-variable]
+   19 | constexpr UINT WM_NULL=0,WM_KEYFIRST=0x100,WM_KEYLAST=0x109,WM_PASTE=0x302,WM_CUT=0x300,WM_IME_STARTCOMPOSITION=0x10d,WM_IME_COMPOSITION=0x10f,WM_IME_ENDCOMPOSITION=0x10e,WM_LBUTTONUP=0x202,WM_KILLFOCUS=8,WM_DISPLAYCHANGE=0x7e,WM_DPICHANGED=0x2e0;
+      |                                                                                                                                                                                                                                    ^~~~~~~~~~~~~
+12 errors generated.
+
+clang++ ownership_mock_test.cpp: PASS
+PASS ownership/rename adapter mock: conditional restore, unknown/bound values, partial writes, retry, deferred long-input restore (no Windows runtime)
+
+clang++ priority_margin_test.cpp: PASS
+PASS: 58221 priority/margin combinations and targeted measurement checks
+
+clang++ process_shutdown_static_test.cpp: FAIL
+In file included from tests/process_shutdown_static_test.cpp:31:
+tests/../src/ProcessShutdownAudit.inc:43:28: error: no member named 'endpointInstance' in namespace 'tv3'
+   43 | TV3_ASSERT_TRIVIAL_STORAGE(endpointInstance);
+      | ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+tests/../src/ProcessShutdownAudit.inc:10:66: note: expanded from macro 'TV3_ASSERT_TRIVIAL_STORAGE'
+   10 |     static_assert(std::is_trivially_destructible_v<decltype(tv3::name)>,      \
+      |                                                             ~~~~~^
+tests/../src/ProcessShutdownAudit.inc:44:28: error: no member named 'endpointAtom' in namespace 'tv3'
+   44 | TV3_ASSERT_TRIVIAL_STORAGE(endpointAtom);
+      | ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~
+tests/../src/ProcessShutdownAudit.inc:10:66: note: expanded from macro 'TV3_ASSERT_TRIVIAL_STORAGE'
+   10 |     static_assert(std::is_trivially_destructible_v<decltype(tv3::name)>,      \
+      |                                                             ~~~~~^
+2 errors generated.
+
+clang++ profile_test.cpp: PASS
+PASS: 8435 profile combinations + 17 targeted checks
+
+clang++ refinement_test.cpp: PASS
+PASS refinement: parsing, scoped root budgets, environment stability, retry, verification, 40,970 cap-restore checks and stage classification
+
+clang++ rename_limit_test.cpp: PASS
+16797702 rename policy cases passed
+
+clang++ stability_test.cpp: PASS
+PASS: 126482 stability assertions
+
+clang++ weak_target_mock_test.cpp: PASS
+PASS weak-target adapter mock: direct, marshaled, expired, disconnected, failing resolution and unsupported weak source
+--- Retests ---
+g++ process_shutdown_static RETEST
+g++ lifecycle_mock RETEST
+PASS lifecycle adapter mock: 16 scenarios (no Win32/XAML execution)
+clang++ process_shutdown_static RETEST
+clang++ lifecycle_mock RETEST
+PASS lifecycle adapter mock: 16 scenarios (no Win32/XAML execution)
+--- Sanitizers ---
+clang ASan UBSan event_runtime_policy
+PASS event runtime timing/dead-owner policy (portable only)
+clang ASan UBSan lifecycle_mock
+PASS lifecycle adapter mock: 16 scenarios (no Win32/XAML execution)
+clang ASan UBSan element_events
+PASS ElementEvents: owner, reverse rollback at each position, zero token, exceptions, reentrant stop, retained revocation failures, retry, idempotent detach
+clang ASan UBSan deferred_events
+PASS deferred events: coalescing, nested drain, enqueue/update failure, retry, stop and retained delegate witness

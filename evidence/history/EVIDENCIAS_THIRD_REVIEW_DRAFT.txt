@@ -1,0 +1,11 @@
+Third Review Draft — 2026-12-13
+Baseline ZIP SHA-256: 50f19f21ac5198c613ab3536ad77513f24c12717824c7f66dbbd9ad57fe9abd5
+Source SHA-256: 90178d3d8a9b1f7137354d7968ca1de252f327596ce7cb2b6d84fbe96ff31a3f
+Technical files unchanged: 79 (src, tests, tools, probe technical files, build and integrated source).
+Python unittest: 109/109 PASS (new run, 13.848s; final two README/architecture edits are documentation only).
+Probe log checked by check_probe: PASS, six matching input hashes, BUILD_PASS, N01–N07, delivery fence, eight S_OK, RUN_PASS. Owner transcript with private command paths omitted.
+Runtime check_runtime: PARTIAL; END without complete READY/show/fitting and owner acknowledgments. One clean END and subsequent READY in same PID, not a full two-cycle trace. Owner functional confirmations PASS.
+Previous C++/sanitizer runs not repeated, sources unchanged. No new Windows tests performed by assistant. No remote action. Draft resubmission only, external review pending.
+Added: docs/WINDOWS_SECOND_REVIEW_OWNER_2026-12-13.md, docs/WINDOWS_SECOND_REVIEW_PROBE_2026-12-13.txt, docs/WINDOWS_SECOND_REVIEW_RUNTIME_2026-12-13.txt, EVIDENCIAS_THIRD_REVIEW_DRAFT.txt
+Changed: BUILD_STATUS.md, CHANGELOG.md, RELEASE_NOTES.md, START_HERE.md, TEST_PLAN.md, docs/AI_REVIEW_PR_8629.md, docs/ARCHITECTURE.md, docs/OPERATIONAL_LIMITS.md, docs/PR_DESCRIPTION_TEMPLATE.md, docs/PR_REVIEW_RESPONSE.md, docs/PR_TVPRO_LOG_EXCERPT.txt, docs/RELEASE.md, docs/SECOND_REVIEW_CLEANUP.md, docs/SUBMISSION_HANDOFF.md, docs/TRACEABILITY.md, experimental/README.md, MANIFEST.sha256
+Removed: none

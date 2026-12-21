@@ -1,0 +1,5 @@
+Baseline CRC/manifest/checksums verificados; hashes dos ZIPs e fonte coincidem com entrega anterior.
+Primeira suite Python: 2 falhas e 1 erro em contratos estruturais desatualizados. Após ajustes: 97/97 PASS.
+C++ direcionado GCC e Clang: event_runtime_policy_test, lifecycle_mock_test (18 cenários), process_shutdown_static_test: 3/3 cada.
+ASan/UBSan Clang: event_runtime_policy_test e lifecycle_mock_test 2/2 PASS.
+Windows e probe atual NOT_RUN. Nenhuma alteração remota.

@@ -1,0 +1,22 @@
+Portable C++ regression — 2026-12-15
+Integrated source SHA-256: 420707df2ee049b9139ddc103868aba1f46ed45ec17368be289387c1e18e3158
+Compiler: g++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread
+Scope: portable policy/mocks only; no Win32/XAML/Explorer runtime.
+
+PASS config_mock_test.cpp: PASS actual configuration adapter mock: all 27 defaults and changed values, profile precedence, clamp, invalid decimal
+PASS deferred_events_test.cpp: PASS deferred events: coalescing, nested drain, enqueue/update failure, retry, stop and retained delegate witness
+PASS element_events_test.cpp: PASS ElementEvents: owner, reverse rollback at each position, zero token, exceptions, reentrant stop, retained revocation failures, retry, idempotent detach
+PASS event_runtime_policy_test.cpp: PASS event runtime timing/dead-owner policy (portable only)
+PASS fit_engine_test.cpp: PASS: 6110 policy assertions
+PASS hardening_test.cpp: PASS hardening policy: 104 policy cases + 100 concurrent gate runs
+PASS lifecycle_mock_test.cpp: PASS lifecycle adapter mock: 20 scenarios (no Win32/XAML execution)
+PASS owner_cleanup_mock_test.cpp: PASS production CleanupOwners: 16 simulated owner outcomes (no Win32/XAML execution)
+PASS ownership_mock_test.cpp: PASS ownership/rename adapter mock: conditional restore, unknown/bound values, partial writes, retry, deferred long-input restore (no Windows runtime)
+PASS priority_margin_test.cpp: PASS: 58221 priority/margin combinations and targeted measurement checks
+PASS process_shutdown_static_test.cpp: PASS (no stdout)
+PASS profile_test.cpp: PASS: 8435 profile combinations + 17 targeted checks
+PASS refinement_test.cpp: PASS refinement: parsing, scoped root budgets, environment stability, retry, verification, 40,970 cap-restore checks and stage classification
+PASS rename_limit_test.cpp: 16797702 rename policy cases passed
+PASS stability_test.cpp: PASS: 126482 stability assertions
+PASS weak_target_mock_test.cpp: PASS weak-target adapter mock: direct, marshaled, expired, disconnected, failing resolution and unsupported weak source
+RESULT: 16/16 C++ programs PASS

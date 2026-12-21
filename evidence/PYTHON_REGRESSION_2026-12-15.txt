@@ -1,0 +1,8 @@
+Python regression — 2026-12-15
+Integrated source SHA-256: 420707df2ee049b9139ddc103868aba1f46ed45ec17368be289387c1e18e3158
+Command: python -m unittest discover -s tests -p 'test_*.py' -q
+Scope: portable contracts and package validators; no Win32/XAML/Explorer runtime.
+
+Ran 123 tests in 15.572s
+OK
+Exit code: 0

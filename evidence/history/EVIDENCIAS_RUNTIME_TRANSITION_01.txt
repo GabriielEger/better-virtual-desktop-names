@@ -1,0 +1,77 @@
+Runtime transition 01 — PR #8629
+Owner baseline: 7 PASS reported; Windows build, Windhawk version, exact source identity and ABI log not supplied.
+C++ portable phase: 12 programs compiled/executed with GCC and Clang (24 runs); runner reached Python phase without errors. Combined invocation timed out during Python phase. Separate Python discovery completed: Ran 74 tests, OK.
+No new sanitizer run; no Windows integrated compile/run; no remote CI run.
+
+Actual C++ phase output:
+PASS exact integrated source; no files regenerated.
+$ g++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /mnt/data/review02_work/Better_Virtual_Desktop_Names_3.0.11/tests/config_mock_test.cpp -o /tmp/tvpro-tests-z4wtoslk/config_mock_test
+$ /tmp/tvpro-tests-z4wtoslk/config_mock_test
+PASS actual configuration adapter mock: all 27 defaults and changed values, profile precedence, clamp, invalid decimal
+$ g++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /mnt/data/review02_work/Better_Virtual_Desktop_Names_3.0.11/tests/fit_engine_test.cpp -o /tmp/tvpro-tests-z4wtoslk/fit_engine_test
+$ /tmp/tvpro-tests-z4wtoslk/fit_engine_test
+PASS: 6110 policy assertions
+$ g++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /mnt/data/review02_work/Better_Virtual_Desktop_Names_3.0.11/tests/hardening_test.cpp -o /tmp/tvpro-tests-z4wtoslk/hardening_test
+$ /tmp/tvpro-tests-z4wtoslk/hardening_test
+PASS hardening policy: 104 policy cases + 100 concurrent gate runs
+$ g++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /mnt/data/review02_work/Better_Virtual_Desktop_Names_3.0.11/tests/lifecycle_mock_test.cpp -o /tmp/tvpro-tests-z4wtoslk/lifecycle_mock_test
+$ /tmp/tvpro-tests-z4wtoslk/lifecycle_mock_test
+PASS lifecycle adapter mock: 12 scenarios (no Win32/XAML execution)
+$ g++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /mnt/data/review02_work/Better_Virtual_Desktop_Names_3.0.11/tests/ownership_mock_test.cpp -o /tmp/tvpro-tests-z4wtoslk/ownership_mock_test
+$ /tmp/tvpro-tests-z4wtoslk/ownership_mock_test
+PASS ownership/rename adapter mock: conditional restore, unknown/bound values, partial writes, retry, deferred long-input restore (no Windows runtime)
+$ g++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /mnt/data/review02_work/Better_Virtual_Desktop_Names_3.0.11/tests/priority_margin_test.cpp -o /tmp/tvpro-tests-z4wtoslk/priority_margin_test
+$ /tmp/tvpro-tests-z4wtoslk/priority_margin_test
+PASS: 58221 priority/margin combinations and targeted measurement checks
+$ g++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /mnt/data/review02_work/Better_Virtual_Desktop_Names_3.0.11/tests/process_shutdown_static_test.cpp -o /tmp/tvpro-tests-z4wtoslk/process_shutdown_static_test
+$ /tmp/tvpro-tests-z4wtoslk/process_shutdown_static_test
+$ g++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /mnt/data/review02_work/Better_Virtual_Desktop_Names_3.0.11/tests/profile_test.cpp -o /tmp/tvpro-tests-z4wtoslk/profile_test
+$ /tmp/tvpro-tests-z4wtoslk/profile_test
+PASS: 8435 profile combinations + 17 targeted checks
+$ g++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /mnt/data/review02_work/Better_Virtual_Desktop_Names_3.0.11/tests/refinement_test.cpp -o /tmp/tvpro-tests-z4wtoslk/refinement_test
+$ /tmp/tvpro-tests-z4wtoslk/refinement_test
+PASS refinement: parsing, environment stability, retry, verification, 40,970 cap-restore checks and stage classification
+$ g++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /mnt/data/review02_work/Better_Virtual_Desktop_Names_3.0.11/tests/rename_limit_test.cpp -o /tmp/tvpro-tests-z4wtoslk/rename_limit_test
+$ /tmp/tvpro-tests-z4wtoslk/rename_limit_test
+16797702 rename policy cases passed
+$ g++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /mnt/data/review02_work/Better_Virtual_Desktop_Names_3.0.11/tests/stability_test.cpp -o /tmp/tvpro-tests-z4wtoslk/stability_test
+$ /tmp/tvpro-tests-z4wtoslk/stability_test
+PASS: 126482 stability assertions
+$ g++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /mnt/data/review02_work/Better_Virtual_Desktop_Names_3.0.11/tests/weak_target_mock_test.cpp -o /tmp/tvpro-tests-z4wtoslk/weak_target_mock_test
+$ /tmp/tvpro-tests-z4wtoslk/weak_target_mock_test
+PASS weak-target adapter mock: direct, marshaled, expired, disconnected, failing resolution and unsupported weak source
+$ clang++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /mnt/data/review02_work/Better_Virtual_Desktop_Names_3.0.11/tests/config_mock_test.cpp -o /tmp/tvpro-tests-z4wtoslk/config_mock_test
+$ /tmp/tvpro-tests-z4wtoslk/config_mock_test
+PASS actual configuration adapter mock: all 27 defaults and changed values, profile precedence, clamp, invalid decimal
+$ clang++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /mnt/data/review02_work/Better_Virtual_Desktop_Names_3.0.11/tests/fit_engine_test.cpp -o /tmp/tvpro-tests-z4wtoslk/fit_engine_test
+$ /tmp/tvpro-tests-z4wtoslk/fit_engine_test
+PASS: 6110 policy assertions
+$ clang++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /mnt/data/review02_work/Better_Virtual_Desktop_Names_3.0.11/tests/hardening_test.cpp -o /tmp/tvpro-tests-z4wtoslk/hardening_test
+$ /tmp/tvpro-tests-z4wtoslk/hardening_test
+PASS hardening policy: 104 policy cases + 100 concurrent gate runs
+$ clang++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /mnt/data/review02_work/Better_Virtual_Desktop_Names_3.0.11/tests/lifecycle_mock_test.cpp -o /tmp/tvpro-tests-z4wtoslk/lifecycle_mock_test
+$ /tmp/tvpro-tests-z4wtoslk/lifecycle_mock_test
+PASS lifecycle adapter mock: 12 scenarios (no Win32/XAML execution)
+$ clang++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /mnt/data/review02_work/Better_Virtual_Desktop_Names_3.0.11/tests/ownership_mock_test.cpp -o /tmp/tvpro-tests-z4wtoslk/ownership_mock_test
+$ /tmp/tvpro-tests-z4wtoslk/ownership_mock_test
+PASS ownership/rename adapter mock: conditional restore, unknown/bound values, partial writes, retry, deferred long-input restore (no Windows runtime)
+$ clang++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /mnt/data/review02_work/Better_Virtual_Desktop_Names_3.0.11/tests/priority_margin_test.cpp -o /tmp/tvpro-tests-z4wtoslk/priority_margin_test
+$ /tmp/tvpro-tests-z4wtoslk/priority_margin_test
+PASS: 58221 priority/margin combinations and targeted measurement checks
+$ clang++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /mnt/data/review02_work/Better_Virtual_Desktop_Names_3.0.11/tests/process_shutdown_static_test.cpp -o /tmp/tvpro-tests-z4wtoslk/process_shutdown_static_test
+$ /tmp/tvpro-tests-z4wtoslk/process_shutdown_static_test
+$ clang++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /mnt/data/review02_work/Better_Virtual_Desktop_Names_3.0.11/tests/profile_test.cpp -o /tmp/tvpro-tests-z4wtoslk/profile_test
+$ /tmp/tvpro-tests-z4wtoslk/profile_test
+PASS: 8435 profile combinations + 17 targeted checks
+$ clang++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /mnt/data/review02_work/Better_Virtual_Desktop_Names_3.0.11/tests/refinement_test.cpp -o /tmp/tvpro-tests-z4wtoslk/refinement_test
+$ /tmp/tvpro-tests-z4wtoslk/refinement_test
+PASS refinement: parsing, environment stability, retry, verification, 40,970 cap-restore checks and stage classification
+$ clang++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /mnt/data/review02_work/Better_Virtual_Desktop_Names_3.0.11/tests/rename_limit_test.cpp -o /tmp/tvpro-tests-z4wtoslk/rename_limit_test
+$ /tmp/tvpro-tests-z4wtoslk/rename_limit_test
+16797702 rename policy cases passed
+$ clang++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /mnt/data/review02_work/Better_Virtual_Desktop_Names_3.0.11/tests/stability_test.cpp -o /tmp/tvpro-tests-z4wtoslk/stability_test
+$ /tmp/tvpro-tests-z4wtoslk/stability_test
+PASS: 126482 stability assertions
+$ clang++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread /mnt/data/review02_work/Better_Virtual_Desktop_Names_3.0.11/tests/weak_target_mock_test.cpp -o /tmp/tvpro-tests-z4wtoslk/weak_target_mock_test
+$ /tmp/tvpro-tests-z4wtoslk/weak_target_mock_test
+PASS weak-target adapter mock: direct, marshaled, expired, disconnected, failing resolution and unsupported weak source

@@ -1,0 +1,10 @@
+Event Preparation — same T03 runtime — 2026-12-11
+Original ZIPs CRC checked; initial manifests checked via sha256sum -c; sources compared.
+Better_Virtual_Desktop_Names_3.0.11_Developer_Runtime_Transition_03.zip SHA-256 0fc1b9f4a0d168e3fd6b33e8db3d0b4c763b55f892c97d2845c00344bfcd1982
+Better_Virtual_Desktop_Names_3.0.11_Usuario_Runtime_Transition_03.zip SHA-256 1140e031e35b30ea03dbc60b40e710185afb955ef7b8999158ddbaf84844f749
+Integrated SHA-256 0093917d4a3a7cb25134412ddd93fafe591580cad6fa7d0022536a534bcd9cac (unchanged; all src modules unchanged)
+Added before evidence/manifest: ['docs/WINDOWS_T03_RECORD.csv', 'experimental/ElementEvents.hpp', 'experimental/README.md', 'tests/element_events_test.cpp', 'tests/test_event_preparation.py']
+Removed: []
+Changed before manifest: ['BUILD_STATUS.md', 'CHANGELOG.md', 'RELEASE_NOTES.md', 'START_HERE.md', 'TEST_PLAN.md', 'docs/AI_REVIEW_PR_8629.md', 'docs/ARCHITECTURE.md', 'docs/OPERATIONAL_LIMITS.md', 'docs/RELEASE.md', 'docs/RUNTIME_TRANSITION_03.md', 'docs/TRACEABILITY.md', 'tools/validate_windows_record.py']
+New C++ element_events_test.cpp compiled with g++ and clang++ -std=c++23 -O2 -Wall -Wextra -Werror; both executions PASS. Clang -O1 -fsanitize=address,undefined -fno-omit-frame-pointer execution PASS. Earlier portable C++ programs not repeated. Mock only, no Windows/XAML.
+Python unittest discover: 82 tests PASS (see final run before package). T03 record: 10 NOT_RUN, no PASS. No remote update or native runtime change.

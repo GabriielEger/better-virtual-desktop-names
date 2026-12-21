@@ -1,0 +1,11 @@
+Alteração pré-publicação autorizada em 11/12/2026
+ID anterior: task-view-desktop-name-fix-pro
+ID vigente: task-view-desktop-name-fixes
+Proprietário informou investigação sem conflitos; sem verificação externa independente.
+Baseline anterior: e814ad786dc0cc8fce19d3103115a75353e1b4ff5a8c93d6b4a17588f182fc47
+Fonte integrado: 0f5c4166109bec98739ed2b16cb0caa87c035a0827645ae1ac24f629f9bacb24
+Rascunho personalizado: f96422408dba1042d0563708db4c0d166c8b48358a7be2be57910e7b666d54d9
+PASS: fonte integrado anterior com apenas substituição de @id igual byte a byte ao novo. Todos os outros módulos e settings iguais. Rascunho reproduzido pelo render existente e legenda histórica.
+PASS: 69 testes Python, incluindo 8 de submissão.
+C++ portátil não reexecutado; fontes executáveis e testes C++ preservados. Windows e CI não executados.
+Captura real pendente; arte ilustrativa mantida. Sem escrita remota.

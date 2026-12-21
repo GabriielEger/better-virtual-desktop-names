@@ -1,0 +1,14 @@
+Fechamento verificável da entrega local 3.0.10 — 10/12/2026
+
+Entrada: TaskView_PRO_3.0.10_Entrega_Publicacao.zip, extraída em diretório temporário limpo.
+PASS — 77 membros, CRC/SHA-256 e inventário da distribuição anterior conferidos.
+PASS — fonte integrado igual à montagem determinística antes da compilação, sem regeneração automática.
+PASS — reexecução completa de 24 programas C++ (12 GCC e 12 Clang) e 65 contratos Python.
+PASS — reexecução completa de 12 programas C++ Clang com ASan/UBSan e 65 contratos Python, sem apontamentos.
+PASS — validação estrutural do CSV de 56 cenários: todos NOT_RUN. Nenhuma evidência Windows inventada.
+PASS — geração ponta a ponta do arquivo único de submissão com dados sintéticos temporários; resultado comparado com renderização esperada, seção de settings e runtime idênticas byte a byte; segunda gravação recusada; rascunho de teste descartado.
+PASS — comparação binária de todos os módulos src e do fonte integrado com o candidato 3.0.10 anterior.
+SHA-256 do fonte integrado: 31ca973c0d5c329dd8b1d3ce8cb4804b079eb98a93c0b873b2a5388173784297
+
+EVIDENCIAS_TESTES.txt e EVIDENCIAS_SANITIZERS.txt contêm os logs completos da nova rodada; estes testes antecedem as atualizações exclusivamente documentais da entrega. Os contratos Python foram novamente verificados após a revisão documental antes do empacotamento.
+As ferramentas de empacotamento e submissão não foram alteradas. Nenhum dado de autoria, captura pública, PR ou CI oficial foi produzido. O código executável continua 3.0.10.

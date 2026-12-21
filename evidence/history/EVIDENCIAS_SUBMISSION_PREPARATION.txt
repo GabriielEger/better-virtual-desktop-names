@@ -1,0 +1,10 @@
+Better Virtual Desktop Names 3.0.11 — Submission Preparation — 2026-12-13
+Baseline: Developer Native Qualification Complete; verified original ZIP 143 members against manifest and deterministic source.
+Integrated source SHA-256: 7c79be3a1b2002df857ae3b5eb236e0e91cfa90b6ece430f219c1ea20f6c5f0c
+Source, src/, experimental/, tools/, tests/ and build.py unchanged byte-for-byte versus baseline. No runtime changes.
+Owner final eight cases: 8/8 PASS; no extra logs. Earlier actual hot attach/unload log and updated probe 7/7 PASS preserved.
+Python: python -m unittest discover -s tests -p 'test_*.py' — Ran 100 tests in 14.500s, OK.
+C++ portable and native tests not rerun in this documentation-only cycle; earlier results remain scoped to their tested inputs.
+Official public PR and checklist/overlap/review process consulted 2026-12-13. PR still draft and old description. No remote changes.
+Review of CleanupOwners and Wh_ModBeforeUninit confirms exceptional blocking risk not resolved. Stable Windhawk, ARM64, original screenshot, revised CI and maintainer acceptance remain open.
+Deliverable is preparation for draft resubmission, not official release or human-ready approval.

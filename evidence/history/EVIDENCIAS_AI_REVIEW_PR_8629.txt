@@ -1,0 +1,86 @@
+Original Developer and User ZIP CRC: PASS
+Original integrated sources identical: PASS
+Original SHA-256: 3fdb9ec7bc17909181b831fac30606d2c6e6c9a8a7baba42719a04ca1c1e9a8b
+New integrated SHA-256: 9de5f9c6c60a6f8b433f2bdf9fb780db4034650dd478ce4520ca78abbec7c630
+Settings and runtime byte-for-byte identical: PASS
+Only changed source module: Header.inc (README only; metadata unchanged).
+Python suite: 72/72 PASS; output follows.
+No Windows execution, no new remote CI, no runtime redesign.
+
+test_duplicate_definitions_rejected (test_assembly.AssemblyTests.test_duplicate_definitions_rejected) ... ok
+test_generated_file (test_assembly.AssemblyTests.test_generated_file) ... ok
+test_runner_rejects_stale_source_without_rewriting (test_assembly.AssemblyTests.test_runner_rejects_stale_source_without_rewriting) ... ok
+test_wrong_shutdown_type_rejected (test_assembly.AssemblyTests.test_wrong_shutdown_type_rejected) ... ok
+test_architecture_scope_preserved (test_ci_symbol_targets.CISymbolTargets.test_architecture_scope_preserved) ... ok
+test_explicit_target_annotations (test_ci_symbol_targets.CISymbolTargets.test_explicit_target_annotations) ... ok
+test_bootstrap (test_hardening_contract.Hardening.test_bootstrap) ... ok
+test_official_symbols (test_hardening_contract.Hardening.test_official_symbols) ... ok
+test_restore_is_truthful (test_hardening_contract.Hardening.test_restore_is_truthful) ... ok
+test_settings (test_hardening_contract.Hardening.test_settings) ... ok
+test_snapshots (test_hardening_contract.Hardening.test_snapshots) ... ok
+test_all_27_settings_defaults_and_reads (test_preservation.Preservation.test_all_27_settings_defaults_and_reads) ... ok
+test_native_behavior_modules_token_equal (test_preservation.Preservation.test_native_behavior_modules_token_equal) ... ok
+test_heap_owned_ui_state_is_explicitly_released_on_normal_unload (test_process_shutdown_contract.ProcessShutdownContract.test_heap_owned_ui_state_is_explicitly_released_on_normal_unload) ... ok
+test_no_nontrivial_global_owners_or_std_thread (test_process_shutdown_contract.ProcessShutdownContract.test_no_nontrivial_global_owners_or_std_thread) ... ok
+test_process_exit_contract_is_documented (test_process_shutdown_contract.ProcessShutdownContract.test_process_exit_contract_is_documented) ... ok
+test_static_storage_audit_is_compiled_into_the_mod (test_process_shutdown_contract.ProcessShutdownContract.test_static_storage_audit_is_compiled_into_the_mod) ... ok
+test_public_contents (test_public_package.PublicPackage.test_public_contents) ... ok
+test_verified_reproducible_archive_without_overwrite (test_public_package.PublicPackage.test_verified_reproducible_archive_without_overwrite) ... ok
+test_bounded_hstring (test_rc_contract.ReleaseCandidate.test_bounded_hstring) ... ok
+test_close_and_budget (test_rc_contract.ReleaseCandidate.test_close_and_budget) ... ok
+test_settings_cap_isolation (test_rc_contract.ReleaseCandidate.test_settings_cap_isolation) ... ok
+test_settings_lifetime_and_bootstrap (test_rc_contract.ReleaseCandidate.test_settings_lifetime_and_bootstrap) ... ok
+test_terminal_readback (test_rc_contract.ReleaseCandidate.test_terminal_readback) ... ok
+test_weak_release_and_checked_resolution (test_rc_contract.ReleaseCandidate.test_weak_release_and_checked_resolution) ... ok
+test_bilingual_manual_explains_scope_and_limits (test_readme_quality.ReadmeQuality.test_bilingual_manual_explains_scope_and_limits) ... ok
+test_embedded_readme_is_user_facing (test_readme_quality.ReadmeQuality.test_embedded_readme_is_user_facing) ... ok
+test_public_metadata_and_identity (test_readme_quality.ReadmeQuality.test_public_metadata_and_identity) ... ok
+test_technical_diagnostics_are_separated (test_readme_quality.ReadmeQuality.test_technical_diagnostics_are_separated) ... ok
+test_environment_not_render_feedback (test_refinement_contract.Refinement.test_environment_not_render_feedback) ... ok
+test_long_text_limits (test_refinement_contract.Refinement.test_long_text_limits) ... ok
+test_readback_revision_and_tooltip (test_refinement_contract.Refinement.test_readback_revision_and_tooltip) ... ok
+test_rename_input_and_ime (test_refinement_contract.Refinement.test_rename_input_and_ime) ... ok
+test_scope_and_native_width_only (test_refinement_contract.Refinement.test_scope_and_native_width_only) ... ok
+test_value_ownership (test_refinement_contract.Refinement.test_value_ownership) ... ok
+test_archive_extra_and_modified_content (test_release_package.ReleasePackage.test_archive_extra_and_modified_content) ... ok
+test_archive_rejects_special_members_even_with_matching_payload (test_release_package.ReleasePackage.test_archive_rejects_special_members_even_with_matching_payload) ... ok
+test_case_insensitive_name_collision (test_release_package.ReleasePackage.test_case_insensitive_name_collision) ... ok
+test_manifest_complete_and_cache_excluded (test_release_package.ReleasePackage.test_manifest_complete_and_cache_excluded) ... ok
+test_manifest_detects_changed_missing_and_extra_files (test_release_package.ReleasePackage.test_manifest_detects_changed_missing_and_extra_files) ... ok
+test_real_integrated_source_matches (test_release_package.ReleasePackage.test_real_integrated_source_matches) ... ok
+test_reject_archive_inside_project (test_release_package.ReleasePackage.test_reject_archive_inside_project) ... ok
+test_reproducible_archive_and_no_overwrite (test_release_package.ReleasePackage.test_reproducible_archive_and_no_overwrite) ... ok
+test_enabled_by_default (test_rename_contract.RenameContract.test_enabled_by_default) ... ok
+test_ownership (test_rename_contract.RenameContract.test_ownership) ... ok
+test_scope (test_rename_contract.RenameContract.test_scope) ... ok
+test_decimal_controls_have_explicit_bounds (test_settings_ux.SettingsUX.test_decimal_controls_have_explicit_bounds) ... ok
+test_decimal_defaults_remain_strings_for_1_7_3_fallback (test_settings_ux.SettingsUX.test_decimal_defaults_remain_strings_for_1_7_3_fallback) ... ok
+test_new_windhawk_annotations_are_legacy_marked (test_settings_ux.SettingsUX.test_new_windhawk_annotations_are_legacy_marked) ... ok
+test_only_contextually_irrelevant_controls_are_hidden (test_settings_ux.SettingsUX.test_only_contextually_irrelevant_controls_are_hidden) ... ok
+test_user_copy_does_not_introduce_unquoted_yaml_mapping (test_settings_ux.SettingsUX.test_user_copy_does_not_introduce_unquoted_yaml_mapping) ... ok
+test_discovery_not_rearmed_by_text (test_stability_contract.Contract.test_discovery_not_rearmed_by_text) ... ok
+test_fit_metrics_and_readback (test_stability_contract.Contract.test_fit_metrics_and_readback) ... ok
+test_geometry_frozen (test_stability_contract.Contract.test_geometry_frozen) ... ok
+test_idle_gate (test_stability_contract.Contract.test_idle_gate) ... ok
+test_no_parent_writes (test_stability_contract.Contract.test_no_parent_writes) ... ok
+test_version (test_stability_contract.Contract.test_version) ... ok
+test_art_is_not_real_evidence (test_submission.Submission.test_art_is_not_real_evidence) ... ok
+test_cli_requires_evidence_and_never_overwrites (test_submission.Submission.test_cli_requires_evidence_and_never_overwrites) ... ok
+test_cli_requires_license (test_submission.Submission.test_cli_requires_license) ... ok
+test_confirmed_identity (test_submission.Submission.test_confirmed_identity) ... ok
+test_export_is_identical (test_submission.Submission.test_export_is_identical) ... ok
+test_reject_art_alongside_real_screenshot (test_submission.Submission.test_reject_art_alongside_real_screenshot) ... ok
+test_reject_invalid (test_submission.Submission.test_reject_invalid) ... ok
+test_screenshot_invalid_urls (test_submission.Submission.test_screenshot_invalid_urls) ... ok
+test_screenshot_must_be_canonical (test_submission.Submission.test_screenshot_must_be_canonical) ... ok
+test_actual_pass_requires_fields (test_windows_record.WindowsRecord.test_actual_pass_requires_fields) ... ok
+test_blocked_requires_reason_and_date (test_windows_record.WindowsRecord.test_blocked_requires_reason_and_date) ... ok
+test_does_not_allow_deleting_test (test_windows_record.WindowsRecord.test_does_not_allow_deleting_test) ... ok
+test_does_not_allow_duplicate_or_changed_criteria (test_windows_record.WindowsRecord.test_does_not_allow_duplicate_or_changed_criteria) ... ok
+test_invalid_status (test_windows_record.WindowsRecord.test_invalid_status) ... ok
+test_unexecuted_baseline (test_windows_record.WindowsRecord.test_unexecuted_baseline) ... ok
+
+----------------------------------------------------------------------
+Ran 72 tests in 8.992s
+
+OK

@@ -1,0 +1,27 @@
+2026-12-11 — Native Event Preparation
+Base integral: Developer/Usuario Event Preparation. Original ZIP SHA-256:
+632fa48e3655f62963fe797349930516d3da0452b6e1d71b33013f702bc489bd Developer
+a3188a02191123711cd42211f4a4f399dab48c29d6af70fbcff0961c2e411ee6 Usuario
+Fonte T03 esperado: 0093917d4a3a7cb25134412ddd93fafe591580cad6fa7d0022536a534bcd9cac.
+Developer manifest checked before modifications; user archive CRC checked. No cumulative reconstruction.
+NativeElementEvents.hpp / native_event_probe.cpp are written but NOT BUILT or RUN against Windows. They are not linked to the mod. N01–N07 NOT_RUN; T03 10 NOT_RUN. Linux runner returned exit=2 NOT_RUN (native Windows SDK and XAML runtime required); no log falsely created.
+Initial Python suite after adding files reported 2 packaging errors due to stale manifest (86 tests); manifest must be refreshed and suite rerun before release. No assertion about native correctness is derived from structural tests.
+Portable targeted tests actual output (two programs, two compilers; then two Clang ASan+UBSan runs):
+g++ (Debian 14.2.0-19) 14.2.0
+PASS deferred events: coalescing, nested drain, enqueue/update failure, retry, stop and retained delegate witness
+PASS ElementEvents: owner, reverse rollback at each position, zero token, exceptions, reentrant stop, retained revocation failures, retry, idempotent detach
+clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)
+PASS deferred events: coalescing, nested drain, enqueue/update failure, retry, stop and retained delegate witness
+PASS ElementEvents: owner, reverse rollback at each position, zero token, exceptions, reentrant stop, retained revocation failures, retry, idempotent detach
+PASS deferred events: coalescing, nested drain, enqueue/update failure, retry, stop and retained delegate witness
+PASS ElementEvents: owner, reverse rollback at each position, zero token, exceptions, reentrant stop, retained revocation failures, retry, idempotent detach
+
+Final prepack Python execution: ......................................................................................
+----------------------------------------------------------------------
+Ran 86 tests in 8.647s
+
+OK
+
+Original Developer CRC and Usuario CRC/checksums verified; same integrated source and all src/ bytes unchanged. Added: 9; modified (including manifest): 14; removed: 0
+Added paths: EVIDENCIAS_NATIVE_EVENT_PREPARATION.txt, experimental/CallbackWitness.hpp, experimental/DeferredEvents.hpp, experimental/NativeElementEvents.hpp, experimental/native_event_probe.cpp, experimental/native_event_probe.manifest, tests/deferred_events_test.cpp, tests/test_native_event_preparation.py, tools/run_native_event_probe.py
+Modified paths: BUILD_STATUS.md, CHANGELOG.md, MANIFEST.sha256, RELEASE_NOTES.md, START_HERE.md, TEST_PLAN.md, docs/AI_REVIEW_PR_8629.md, docs/ARCHITECTURE.md, docs/OPERATIONAL_LIMITS.md, docs/PR_DESCRIPTION_TEMPLATE.md, docs/RELEASE.md, docs/RUNTIME_TRANSITION_03.md, docs/TRACEABILITY.md, experimental/README.md

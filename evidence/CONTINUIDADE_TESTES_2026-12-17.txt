@@ -1,0 +1,179 @@
+PASS exact integrated source; no files regenerated.
+$ g++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread <PROJECT>/tests/config_mock_test.cpp -o /tmp/tvpro-tests-6dc04y9n/config_mock_test
+$ /tmp/tvpro-tests-6dc04y9n/config_mock_test
+PASS actual configuration adapter mock: all 27 defaults and changed values, profile precedence, clamp, invalid decimal
+$ g++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread <PROJECT>/tests/deferred_events_test.cpp -o /tmp/tvpro-tests-6dc04y9n/deferred_events_test
+$ /tmp/tvpro-tests-6dc04y9n/deferred_events_test
+PASS deferred events: coalescing, nested drain, enqueue/update failure, retry, stop and retained delegate witness
+$ g++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread <PROJECT>/tests/element_events_test.cpp -o /tmp/tvpro-tests-6dc04y9n/element_events_test
+$ /tmp/tvpro-tests-6dc04y9n/element_events_test
+PASS ElementEvents: owner, reverse rollback at each position, zero token, exceptions, reentrant stop, retained revocation failures, retry, idempotent detach
+$ g++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread <PROJECT>/tests/event_runtime_policy_test.cpp -o /tmp/tvpro-tests-6dc04y9n/event_runtime_policy_test
+$ /tmp/tvpro-tests-6dc04y9n/event_runtime_policy_test
+PASS event runtime timing/dead-owner policy (portable only)
+$ g++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread <PROJECT>/tests/fit_engine_test.cpp -o /tmp/tvpro-tests-6dc04y9n/fit_engine_test
+$ /tmp/tvpro-tests-6dc04y9n/fit_engine_test
+PASS: 6110 policy assertions
+$ g++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread <PROJECT>/tests/hardening_test.cpp -o /tmp/tvpro-tests-6dc04y9n/hardening_test
+$ /tmp/tvpro-tests-6dc04y9n/hardening_test
+PASS hardening policy: 136 policy cases + 100 concurrent gate runs
+$ g++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread <PROJECT>/tests/lifecycle_mock_test.cpp -o /tmp/tvpro-tests-6dc04y9n/lifecycle_mock_test
+$ /tmp/tvpro-tests-6dc04y9n/lifecycle_mock_test
+PASS lifecycle adapter mock: 20 scenarios (no Win32/XAML execution)
+$ g++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread <PROJECT>/tests/owner_cleanup_mock_test.cpp -o /tmp/tvpro-tests-6dc04y9n/owner_cleanup_mock_test
+$ /tmp/tvpro-tests-6dc04y9n/owner_cleanup_mock_test
+PASS production CleanupOwners: 18 simulated owner outcomes (no Win32/XAML execution)
+$ g++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread <PROJECT>/tests/ownership_mock_test.cpp -o /tmp/tvpro-tests-6dc04y9n/ownership_mock_test
+$ /tmp/tvpro-tests-6dc04y9n/ownership_mock_test
+PASS ownership/rename adapter mock: conditional restore, unknown/bound values, partial writes, retry, deferred long-input restore (no Windows runtime)
+$ g++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread <PROJECT>/tests/priority_margin_test.cpp -o /tmp/tvpro-tests-6dc04y9n/priority_margin_test
+$ /tmp/tvpro-tests-6dc04y9n/priority_margin_test
+PASS: 58221 priority/margin combinations and targeted measurement checks
+$ g++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread <PROJECT>/tests/process_shutdown_static_test.cpp -o /tmp/tvpro-tests-6dc04y9n/process_shutdown_static_test
+$ /tmp/tvpro-tests-6dc04y9n/process_shutdown_static_test
+$ g++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread <PROJECT>/tests/profile_test.cpp -o /tmp/tvpro-tests-6dc04y9n/profile_test
+$ /tmp/tvpro-tests-6dc04y9n/profile_test
+PASS: 8435 profile combinations + 17 targeted checks
+$ g++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread <PROJECT>/tests/refinement_test.cpp -o /tmp/tvpro-tests-6dc04y9n/refinement_test
+$ /tmp/tvpro-tests-6dc04y9n/refinement_test
+PASS refinement: parsing, scoped root budgets, environment stability, retry, verification, 40,970 cap-restore checks and stage classification
+$ g++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread <PROJECT>/tests/rename_limit_test.cpp -o /tmp/tvpro-tests-6dc04y9n/rename_limit_test
+$ /tmp/tvpro-tests-6dc04y9n/rename_limit_test
+16797702 rename policy cases passed
+$ g++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread <PROJECT>/tests/stability_test.cpp -o /tmp/tvpro-tests-6dc04y9n/stability_test
+$ /tmp/tvpro-tests-6dc04y9n/stability_test
+PASS: 126482 stability assertions
+$ g++ -std=c++23 -O2 -Wall -Wextra -Werror -pthread <PROJECT>/tests/weak_target_mock_test.cpp -o /tmp/tvpro-tests-6dc04y9n/weak_target_mock_test
+$ /tmp/tvpro-tests-6dc04y9n/weak_target_mock_test
+PASS weak-target adapter mock: direct, marshaled, expired, disconnected, failing resolution and unsupported weak source
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m unittest discover -s tests -p test_*.py -v
+test_duplicate_definitions_rejected (test_assembly.AssemblyTests.test_duplicate_definitions_rejected) ... ok
+test_generated_file (test_assembly.AssemblyTests.test_generated_file) ... ok
+test_runner_rejects_stale_source_without_rewriting (test_assembly.AssemblyTests.test_runner_rejects_stale_source_without_rewriting) ... ok
+test_wrong_shutdown_type_rejected (test_assembly.AssemblyTests.test_wrong_shutdown_type_rejected) ... ok
+test_architecture_scope_preserved (test_ci_symbol_targets.CISymbolTargets.test_architecture_scope_preserved) ... ok
+test_explicit_target_annotations (test_ci_symbol_targets.CISymbolTargets.test_explicit_target_annotations) ... ok
+test_gate_pass_needs_exact_unique_hash_and_evidence (test_event_preparation.EventPreparation.test_gate_pass_needs_exact_unique_hash_and_evidence) ... ok
+test_gate_template (test_event_preparation.EventPreparation.test_gate_template) ... ok
+test_qualified_ledger_integrated_in_single_source (test_event_preparation.EventPreparation.test_qualified_ledger_integrated_in_single_source) ... ok
+test_lost_wake_and_failed_post (test_first_frame_diagnosis.FirstFrameDiagnosis.test_lost_wake_and_failed_post) ... ok
+test_proved_root_observer_is_primed_without_waiting_for_endpoint (test_first_frame_diagnosis.FirstFrameDiagnosis.test_proved_root_observer_is_primed_without_waiting_for_endpoint) ... ok
+test_untested_optional_hooks_removed (test_first_frame_diagnosis.FirstFrameDiagnosis.test_untested_optional_hooks_removed) ... ok
+test_bootstrap (test_hardening_contract.Hardening.test_bootstrap) ... ok
+test_official_symbols (test_hardening_contract.Hardening.test_official_symbols) ... ok
+test_restore_is_truthful (test_hardening_contract.Hardening.test_restore_is_truthful) ... ok
+test_settings (test_hardening_contract.Hardening.test_settings) ... ok
+test_snapshots (test_hardening_contract.Hardening.test_snapshots) ... ok
+test_checked_native_removal_and_lifetime_witness_contract (test_native_event_preparation.NativeEventPreparation.test_checked_native_removal_and_lifetime_witness_contract) ... ok
+test_current_probe_sources_and_production_assembly (test_native_event_preparation.NativeEventPreparation.test_current_probe_sources_and_production_assembly) ... ok
+test_isolated_probe_has_all_native_cases_and_valid_manifest (test_native_event_preparation.NativeEventPreparation.test_isolated_probe_has_all_native_cases_and_valid_manifest) ... ok
+test_runner_rejects_non_windows_without_creating_evidence (test_native_event_preparation.NativeEventPreparation.test_runner_rejects_non_windows_without_creating_evidence) ... ok
+test_all_27_settings_defaults_and_reads (test_preservation.Preservation.test_all_27_settings_defaults_and_reads) ... ok
+test_native_behavior_modules_token_equal (test_preservation.Preservation.test_native_behavior_modules_token_equal) ... ok
+test_heap_owned_ui_state_is_explicitly_released_on_normal_unload (test_process_shutdown_contract.ProcessShutdownContract.test_heap_owned_ui_state_is_explicitly_released_on_normal_unload) ... ok
+test_no_nontrivial_global_owners_or_std_thread (test_process_shutdown_contract.ProcessShutdownContract.test_no_nontrivial_global_owners_or_std_thread) ... ok
+test_process_exit_contract_is_documented (test_process_shutdown_contract.ProcessShutdownContract.test_process_exit_contract_is_documented) ... ok
+test_static_storage_audit_is_compiled_into_the_mod (test_process_shutdown_contract.ProcessShutdownContract.test_static_storage_audit_is_compiled_into_the_mod) ... ok
+test_public_contents (test_public_package.PublicPackage.test_public_contents) ... ok
+test_verified_reproducible_archive_without_overwrite (test_public_package.PublicPackage.test_verified_reproducible_archive_without_overwrite) ... ok
+test_close_and_budget (test_rc_contract.ReleaseCandidate.test_close_and_budget) ... ok
+test_no_generic_hstring_hooks (test_rc_contract.ReleaseCandidate.test_no_generic_hstring_hooks) ... ok
+test_settings_cap_isolation (test_rc_contract.ReleaseCandidate.test_settings_cap_isolation) ... ok
+test_settings_lifetime_and_bootstrap (test_rc_contract.ReleaseCandidate.test_settings_lifetime_and_bootstrap) ... ok
+test_terminal_readback (test_rc_contract.ReleaseCandidate.test_terminal_readback) ... ok
+test_weak_release_and_checked_resolution (test_rc_contract.ReleaseCandidate.test_weak_release_and_checked_resolution) ... ok
+test_bilingual_manual_explains_scope_and_limits (test_readme_quality.ReadmeQuality.test_bilingual_manual_explains_scope_and_limits) ... ok
+test_embedded_readme_is_user_facing (test_readme_quality.ReadmeQuality.test_embedded_readme_is_user_facing) ... ok
+test_public_metadata_and_identity (test_readme_quality.ReadmeQuality.test_public_metadata_and_identity) ... ok
+test_technical_diagnostics_are_separated (test_readme_quality.ReadmeQuality.test_technical_diagnostics_are_separated) ... ok
+test_environment_not_render_feedback (test_refinement_contract.Refinement.test_environment_not_render_feedback) ... ok
+test_long_text_limits (test_refinement_contract.Refinement.test_long_text_limits) ... ok
+test_readback_revision_and_tooltip (test_refinement_contract.Refinement.test_readback_revision_and_tooltip) ... ok
+test_rename_input_and_ime (test_refinement_contract.Refinement.test_rename_input_and_ime) ... ok
+test_scope_and_native_width_only (test_refinement_contract.Refinement.test_scope_and_native_width_only) ... ok
+test_value_ownership (test_refinement_contract.Refinement.test_value_ownership) ... ok
+test_archive_extra_and_modified_content (test_release_package.ReleasePackage.test_archive_extra_and_modified_content) ... ok
+test_archive_rejects_special_members_even_with_matching_payload (test_release_package.ReleasePackage.test_archive_rejects_special_members_even_with_matching_payload) ... ok
+test_case_insensitive_name_collision (test_release_package.ReleasePackage.test_case_insensitive_name_collision) ... ok
+test_manifest_complete_and_cache_excluded (test_release_package.ReleasePackage.test_manifest_complete_and_cache_excluded) ... ok
+test_manifest_detects_changed_missing_and_extra_files (test_release_package.ReleasePackage.test_manifest_detects_changed_missing_and_extra_files) ... ok
+test_real_integrated_source_matches (test_release_package.ReleasePackage.test_real_integrated_source_matches) ... ok
+test_reject_archive_inside_project (test_release_package.ReleasePackage.test_reject_archive_inside_project) ... ok
+test_reproducible_archive_and_no_overwrite (test_release_package.ReleasePackage.test_reproducible_archive_and_no_overwrite) ... ok
+test_enabled_by_default (test_rename_contract.RenameContract.test_enabled_by_default) ... ok
+test_ownership (test_rename_contract.RenameContract.test_ownership) ... ok
+test_scope (test_rename_contract.RenameContract.test_scope) ... ok
+test_bootstrap_independent (test_review_runtime.ReviewRuntime.test_bootstrap_independent) ... ok
+test_early_and_proved_discovery (test_review_runtime.ReviewRuntime.test_early_and_proved_discovery) ... ok
+test_early_fit_scope_and_fallback (test_review_runtime.ReviewRuntime.test_early_fit_scope_and_fallback) ... ok
+test_generic_hooks_and_calibration_absent (test_review_runtime.ReviewRuntime.test_generic_hooks_and_calibration_absent) ... ok
+test_hover_independent_owner_wake_and_weak_root (test_review_runtime.ReviewRuntime.test_hover_independent_owner_wake_and_weak_root) ... ok
+test_no_global_message_or_loader_hooks (test_review_runtime.ReviewRuntime.test_no_global_message_or_loader_hooks) ... ok
+test_private_endpoint_and_bounded_retries (test_review_runtime.ReviewRuntime.test_private_endpoint_and_bounded_retries) ... ok
+test_revoke_before_unload_and_destroy_before_ack (test_review_runtime.ReviewRuntime.test_revoke_before_unload_and_destroy_before_ack) ... ok
+test_dead_owner_inspection_and_recovery (test_second_review.SecondReview.test_dead_owner_inspection_and_recovery) ... ok
+test_delivery_fence_used_by_every_callback (test_second_review.SecondReview.test_delivery_fence_used_by_every_callback) ... ok
+test_list_probe_cooldown_keeps_deferred_work (test_second_review.SecondReview.test_list_probe_cooldown_keeps_deferred_work) ... ok
+test_narrow_list_and_scoped_recovery (test_second_review.SecondReview.test_narrow_list_and_scoped_recovery) ... ok
+test_unsolicited_endpoint_destroy_publishes_result (test_second_review.SecondReview.test_unsolicited_endpoint_destroy_publishes_result) ... ok
+test_packaged_identity (test_second_review_evidence.SecondReviewEvidence.test_packaged_identity) ... ok
+test_probe_complete (test_second_review_evidence.SecondReviewEvidence.test_probe_complete) ... ok
+test_probe_rejects_incomplete_duplicate_stale_and_failed (test_second_review_evidence.SecondReviewEvidence.test_probe_rejects_incomplete_duplicate_stale_and_failed) ... ok
+test_runtime_complete (test_second_review_evidence.SecondReviewEvidence.test_runtime_complete) ... ok
+test_runtime_rejects_missing_or_failed_cycles (test_second_review_evidence.SecondReviewEvidence.test_runtime_rejects_missing_or_failed_cycles) ... ok
+test_all_27_defaults_map_one_to_one (test_settings_migration.SettingsMigration.test_all_27_defaults_map_one_to_one) ... ok
+test_cli_no_overwrite (test_settings_migration.SettingsMigration.test_cli_no_overwrite) ... ok
+test_conflicts (test_settings_migration.SettingsMigration.test_conflicts) ... ok
+test_nested_and_custom_values (test_settings_migration.SettingsMigration.test_nested_and_custom_values) ... ok
+test_decimal_controls_have_explicit_bounds (test_settings_ux.SettingsUX.test_decimal_controls_have_explicit_bounds) ... ok
+test_decimal_defaults_remain_strings_for_1_7_3_fallback (test_settings_ux.SettingsUX.test_decimal_defaults_remain_strings_for_1_7_3_fallback) ... ok
+test_new_windhawk_annotations_are_legacy_marked (test_settings_ux.SettingsUX.test_new_windhawk_annotations_are_legacy_marked) ... ok
+test_only_contextually_irrelevant_controls_are_hidden (test_settings_ux.SettingsUX.test_only_contextually_irrelevant_controls_are_hidden) ... ok
+test_user_copy_does_not_introduce_unquoted_yaml_mapping (test_settings_ux.SettingsUX.test_user_copy_does_not_introduce_unquoted_yaml_mapping) ... ok
+test_discovery_not_rearmed_by_text (test_stability_contract.Contract.test_discovery_not_rearmed_by_text) ... ok
+test_fit_metrics_and_readback (test_stability_contract.Contract.test_fit_metrics_and_readback) ... ok
+test_geometry_frozen (test_stability_contract.Contract.test_geometry_frozen) ... ok
+test_idle_gate (test_stability_contract.Contract.test_idle_gate) ... ok
+test_no_parent_writes (test_stability_contract.Contract.test_no_parent_writes) ... ok
+test_version (test_stability_contract.Contract.test_version) ... ok
+test_art_is_not_real_evidence (test_submission.Submission.test_art_is_not_real_evidence) ... ok
+test_cli_requires_evidence_and_never_overwrites (test_submission.Submission.test_cli_requires_evidence_and_never_overwrites) ... ok
+test_cli_requires_license (test_submission.Submission.test_cli_requires_license) ... ok
+test_confirmed_identity (test_submission.Submission.test_confirmed_identity) ... ok
+test_disclosed_art_after_real_screenshot (test_submission.Submission.test_disclosed_art_after_real_screenshot) ... ok
+test_export_is_identical (test_submission.Submission.test_export_is_identical) ... ok
+test_illustrative_draft_explicit_and_disclosed (test_submission.Submission.test_illustrative_draft_explicit_and_disclosed) ... ok
+test_real_pair_before_disclosed_art (test_submission.Submission.test_real_pair_before_disclosed_art) ... ok
+test_reject_art_alongside_real_screenshot (test_submission.Submission.test_reject_art_alongside_real_screenshot) ... ok
+test_reject_invalid (test_submission.Submission.test_reject_invalid) ... ok
+test_screenshot_invalid_urls (test_submission.Submission.test_screenshot_invalid_urls) ... ok
+test_screenshot_must_be_canonical (test_submission.Submission.test_screenshot_must_be_canonical) ... ok
+test_packaged_identity (test_third_review_evidence.ThirdReviewEvidence.test_packaged_identity) ... ok
+test_probe_complete (test_third_review_evidence.ThirdReviewEvidence.test_probe_complete) ... ok
+test_probe_rejects_incomplete_duplicate_stale_and_failed (test_third_review_evidence.ThirdReviewEvidence.test_probe_rejects_incomplete_duplicate_stale_and_failed) ... ok
+test_runtime_complete (test_third_review_evidence.ThirdReviewEvidence.test_runtime_complete) ... ok
+test_runtime_empty_dead_is_explicit_and_reconciled (test_third_review_evidence.ThirdReviewEvidence.test_runtime_empty_dead_is_explicit_and_reconciled) ... ok
+test_runtime_rejects_missing_or_failed_cycles (test_third_review_evidence.ThirdReviewEvidence.test_runtime_rejects_missing_or_failed_cycles) ... ok
+test_control_c_status_is_classified_as_interruption_not_build_failure (test_windows_probe_runner.WindowsProbeRunner.test_control_c_status_is_classified_as_interruption_not_build_failure) ... ok
+test_detach_attempts_both_sources_before_checking_result (test_windows_probe_runner.WindowsProbeRunner.test_detach_attempts_both_sources_before_checking_result) ... ok
+test_discovery_uses_installed_toolchain_with_unicode_paths (test_windows_probe_runner.WindowsProbeRunner.test_discovery_uses_installed_toolchain_with_unicode_paths) ... ok
+test_existing_developer_environment (test_windows_probe_runner.WindowsProbeRunner.test_existing_developer_environment) ... ok
+test_missing_toolchain_is_not_run (test_windows_probe_runner.WindowsProbeRunner.test_missing_toolchain_is_not_run) ... ok
+test_native_arch_and_environment_normalization (test_windows_probe_runner.WindowsProbeRunner.test_native_arch_and_environment_normalization) ... ok
+test_pass_requires_ten_unique_ordered_cases_and_final_marker (test_windows_probe_runner.WindowsProbeRunner.test_pass_requires_ten_unique_ordered_cases_and_final_marker) ... ok
+test_probe_avoids_win32_getcurrenttime_macro_collision (test_windows_probe_runner.WindowsProbeRunner.test_probe_avoids_win32_getcurrenttime_macro_collision) ... ok
+test_probe_detach_observations_are_not_delayed_until_after_pump (test_windows_probe_runner.WindowsProbeRunner.test_probe_detach_observations_are_not_delayed_until_after_pump) ... ok
+test_probe_requires_deferred_text_work_for_each_source (test_windows_probe_runner.WindowsProbeRunner.test_probe_requires_deferred_text_work_for_each_source) ... ok
+test_process_failures_preserve_diagnostics (test_windows_probe_runner.WindowsProbeRunner.test_process_failures_preserve_diagnostics) ... ok
+test_actual_pass_requires_fields (test_windows_record.WindowsRecord.test_actual_pass_requires_fields) ... ok
+test_blocked_requires_reason_and_date (test_windows_record.WindowsRecord.test_blocked_requires_reason_and_date) ... ok
+test_does_not_allow_deleting_test (test_windows_record.WindowsRecord.test_does_not_allow_deleting_test) ... ok
+test_does_not_allow_duplicate_or_changed_criteria (test_windows_record.WindowsRecord.test_does_not_allow_duplicate_or_changed_criteria) ... ok
+test_invalid_status (test_windows_record.WindowsRecord.test_invalid_status) ... ok
+test_unexecuted_baseline (test_windows_record.WindowsRecord.test_unexecuted_baseline) ... ok
+
+----------------------------------------------------------------------
+Ran 124 tests in 0.730s
+
+OK
+PASS portable suite. Windows runtime is outside this runner; see TEST_PLAN.md for the accepted status and regression matrix.

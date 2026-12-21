@@ -1,0 +1,178 @@
+- profile: adaptive
+  $name: Fitting profile
+  $name:pt-BR: Perfil de dimensionamento
+  $description: Presets use the full safe width. Custom enables individual width and stage switches.
+  $description:pt-BR: Perfis prontos usam toda a largura segura. Personalizado libera largura e etapas individuais.
+  $options:
+    - adaptive: Adaptive (default)
+    - readability: Readability first
+    - single: Single line
+    - wrap: Wrap at normal size
+    - width: Width only (preserve native typography)
+    - custom: Custom
+  $options:pt-BR:
+    - adaptive: Adaptativo (padrão)
+    - readability: Legibilidade máxima
+    - single: Linha única
+    - wrap: Quebra com fonte normal
+    - width: Somente largura (preserva tipografia nativa)
+    - custom: Personalizado
+- customLimits: false
+  $name: Override preset shrink limits
+  $name:pt-BR: Personalizar limites de redução dos perfis
+  $description: Use the reduction percentages and minimum font below instead of preset limits. Custom always uses these values.
+  $description:pt-BR: Usa os percentuais e a fonte mínima abaixo em vez dos limites dos perfis. Personalizado sempre usa esses valores.
+  #! $hideIf: {profile: custom}
+- general:
+  - ExpandWidth: true
+    $name: Expand display name width (Custom profile)
+    $name:pt-BR: Expandir largura do nome (perfil Personalizado)
+    #! $showIf: {profile: custom}
+  - WidthPercent: 100
+    $name: Safe width (%; Custom profile)
+    $name:pt-BR: Largura útil (%; perfil Personalizado)
+    #! $min: 25
+    #! $max: 100
+    #! $showIf: {profile: custom}
+  - PreserveNativeLeft: true
+    $name: Preserve native left margin
+    $name:pt-BR: Preservar margem esquerda original
+    $description: Keeps the Windows alignment for all profiles and the rename field. Disable only to use the custom left margin below.
+    $description:pt-BR: Mantém o alinhamento do Windows em todos os perfis e no campo de edição. Desative apenas para usar a margem personalizada abaixo.
+  - LeftMargin: 4
+    $name: Custom left margin (DIP)
+    $name:pt-BR: Margem esquerda personalizada (DIP)
+    #! $min: 0
+    #! $max: 24
+    #! $showIf: {PreserveNativeLeft: false}
+  - RightGap: 2
+    $name: Gap before close button (DIP)
+    $name:pt-BR: Folga antes do botão fechar (DIP)
+    #! $min: 0
+    #! $max: 16
+  - CloseReserve: 32
+    $name: Minimum close-button reserve (DIP)
+    $name:pt-BR: Reserva mínima para fechar (DIP)
+    #! $min: 16
+    #! $max: 80
+  - AutoReserve: true
+    $name: Measure close button when available
+    $name:pt-BR: Medir botão fechar quando disponível
+  - ExplicitWidth: false
+    $name: Force explicit width instead of stretch
+    $name:pt-BR: Forçar largura explícita em vez de esticar
+  $name: Layout
+  $name:pt-BR: Layout
+- text:
+  - NormalFont: "0"
+    $name: Normal font (DIP; 0 = original)
+    $name:pt-BR: Fonte normal (DIP; 0 = original)
+    $description: 0 uses the native size. An explicit size is ignored when it does not fit the native row.
+    $description:pt-BR: 0 usa a fonte original. Um tamanho explícito é ignorado quando não cabe na linha nativa.
+    #! $float: true
+    #! $min: 0
+    #! $max: 32
+    #! $hideIf: {profile: width}
+  - SingleShrink: true
+    $name: Fit on one line (Custom)
+    $name:pt-BR: Ajustar em uma linha (Personalizado)
+    #! $showIf: {profile: custom}
+  - SingleReduction: "10"
+    $name: Single-line reduction (%)
+    $name:pt-BR: Redução em linha única (%)
+    $description: Applies to Custom and to presets when preset limits are overridden.
+    $description:pt-BR: Aplica-se a Personalizado e aos perfis prontos quando os limites forem personalizados.
+    #! $float: true
+    #! $min: 0
+    #! $max: 40
+  - Wrap: true
+    $name: Wrap at normal font size (Custom)
+    $name:pt-BR: Quebrar com fonte original (Personalizado)
+    #! $showIf: {profile: custom}
+  - WrapShrink: true
+    $name: Wrap and gently reduce text (Custom)
+    $name:pt-BR: Quebrar e reduzir texto (Personalizado)
+    $description: Allows wrapping and only reduces the font if necessary, even when stage 3 is disabled.
+    $description:pt-BR: Permite quebra e só reduz a fonte se necessário, mesmo quando a etapa 3 está desativada.
+    #! $showIf: {profile: custom}
+  - WrapReduction: "15"
+    $name: Wrapped reduction (%)
+    $name:pt-BR: Redução com quebra (%)
+    $description: Applies to Custom and to presets when preset limits are overridden.
+    $description:pt-BR: Aplica-se a Personalizado e aos perfis prontos quando os limites forem personalizados.
+    #! $float: true
+    #! $min: 0
+    #! $max: 40
+  - MinFont: "11"
+    $name: Minimum font (DIP)
+    $name:pt-BR: Fonte mínima (DIP)
+    $description: Applies to Custom and to presets when preset limits are overridden. Never enlarges a smaller native font.
+    $description:pt-BR: Aplica-se a Personalizado e aos perfis prontos quando os limites forem personalizados. Nunca aumenta uma fonte nativa menor.
+    #! $float: true
+    #! $min: 6
+    #! $max: 32
+  - Step: "0.25"
+    $name: Font decrement (DIP)
+    $name:pt-BR: Passo de redução (DIP)
+    #! $float: true
+    #! $min: 0.25
+    #! $max: 2
+  - MaxLines: 2
+    $name: Maximum lines (1 to 3; subject to native row height)
+    $name:pt-BR: Máximo de linhas (1 a 3; limitado pela altura nativa)
+    #! $min: 1
+    #! $max: 3
+    #! $hideIf: {profile: width}
+  - LineHeightPercent: 115
+    $name: Line height (% of font size)
+    $name:pt-BR: Altura de linha (% da fonte)
+    #! $min: 100
+    #! $max: 160
+  - HeightCap: 28
+    $name: Maximum title height (DIP; 0 = native row)
+    $name:pt-BR: Altura máxima do título (DIP; 0 = linha nativa)
+    #! $min: 0
+    #! $max: 96
+  - Tooltip: true
+    $name: Show full name when text cannot fit
+    $name:pt-BR: Mostrar nome completo quando não couber
+    #! $hideIf: {profile: width}
+  $name: Text appearance
+  $name:pt-BR: Aparência do texto
+- editor:
+  - ExtendLimit: true
+    $name: Allow longer desktop names
+    $name:pt-BR: Permitir nomes mais longos
+    $description: Enabled by default for new installations. Gives you more room to type a name; Windows may still reject or shorten it when saving.
+    $description:pt-BR: Ativo por padrão em novas instalações. Dá mais espaço para digitar; o Windows ainda pode rejeitar ou encurtar o nome ao salvar.
+  - NameLimit: 256
+    $name: Extended input limit (0 = unlimited input; 1–4096)
+    $name:pt-BR: Limite ampliado (0 = entrada sem limite; 1–4096)
+    $description: Defaults to 256 UTF-16 units. Never reduces the native limit. Zero removes the input cap, not Windows validation.
+    $description:pt-BR: O padrão é 256 unidades UTF-16. Nunca reduz o limite nativo. Zero remove o limite do campo, não a validação do Windows.
+    #! $min: 0
+    #! $max: 4096
+    #! $showIf: {ExtendLimit: true}
+  - Expand: true
+    $name: Expand rename field
+    $name:pt-BR: Expandir campo de renomeação
+  - Shrink: false
+    $name: Allow single-line shrink while editing
+    $name:pt-BR: Permitir redução em uma linha durante edição
+  - Reduction: "12.5"
+    $name: Editor reduction (%)
+    $name:pt-BR: Redução no editor (%)
+    #! $float: true
+    #! $min: 0
+    #! $max: 40
+    #! $showIf: {Shrink: true}
+  $name: Renaming
+  $name:pt-BR: Renomeação
+- navigation:
+  - ScrollAnywhere: true
+    $name: Scroll virtual desktops from anywhere in Task View
+    $name:pt-BR: Rolar áreas de trabalho em qualquer parte da Visão de Tarefas
+    $description: Enabled by default. Use the mouse wheel anywhere in Task View—including over window previews, empty space, or while dragging a window to another desktop—to smoothly scroll the virtual desktop row.
+    $description:pt-BR: Ativo por padrão. Use a roda do mouse em qualquer parte da Visão de Tarefas — sobre prévias de janelas, espaços vazios ou enquanto arrasta uma janela para outra área de trabalho — para rolar suavemente a faixa de áreas de trabalho virtuais.
+  $name: Navigation
+  $name:pt-BR: Navegação

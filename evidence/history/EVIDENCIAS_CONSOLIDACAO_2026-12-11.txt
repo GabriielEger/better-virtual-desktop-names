@@ -1,0 +1,14 @@
+Consolidacao de entrega — 11/12/2026
+Decisao do proprietario: somente dois ZIPs integrais, Developer e Usuario, sempre sincronizados.
+Fonte canonico reproduz exatamente o arquivo avulso anterior; SHA-256 f96422408dba1042d0563708db4c0d166c8b48358a7be2be57910e7b666d54d9
+Comparacao de bytes apos README: identica ao Developer_New_ID; todos os outros 19 arquivos src preservados.
+Autoria, GitHub, ID, licenca e arte oficial incorporados ao Header.inc.
+Ferramenta de staging exige captura real ja incorporada e exporta sem variantes.
+PR incorporado em docs/PR_DESCRIPTION_TEMPLATE.md.
+Captura real, Windows, CI, revisao e merge pendentes. Nenhuma escrita remota.
+Testes Python reexecutados apos atualizar contratos de identidade, exportacao e README. Uma falha inicial do teste de correspondencia do README foi corrigida para permitir a imagem antes do corpo, mantendo a comparacao integral do corpo. Resultado final:
+.....................................................................
+----------------------------------------------------------------------
+Ran 69 tests in 8.488s
+
+OK

@@ -1,0 +1,107 @@
+Second Review Cleanup Candidate — local evidence; Windows runtime and new native probe NOT_RUN.
+Initial Python attempt before manifest refresh: 101 tests, 1 old contract failure, 2 manifest mismatch errors. Corrected owner liveness test to require signaled real thread, refreshed manifest. Final results below after all source edits.
+Previous SHA verified from Draft Resubmission. 15 preserved production modules verified byte-for-byte. Original review saved in docs.
+Second Python run after manifest refresh, before separating owner cleanup into its own include: 104/104 PASS. Final build separates exact loop into OwnerCleanup.inc (no semantic change). First direct mock failed because fake OwnsEndpoint incorrectly accepted nullptr; corrected mock to require hwnd, then GCC/Clang and ASan/UBSan all 15 simulated outcomes PASS. Actual production path not run in Windows. Final static contract suite rerun after split.
+C++ flags: -std=c++23 -O1 -Wall -Wextra -Werror -pthread. Directed sanitizer flags: -fsanitize=address,undefined -fno-omit-frame-pointer.
+g++ config_mock_test.cpp sanitizer=False compile=0 run=0
+PASS actual configuration adapter mock: all 27 defaults and changed values, profile precedence, clamp, invalid decimal
+
+g++ deferred_events_test.cpp sanitizer=False compile=0 run=0
+PASS deferred events: coalescing, nested drain, enqueue/update failure, retry, stop and retained delegate witness
+
+g++ element_events_test.cpp sanitizer=False compile=0 run=0
+PASS ElementEvents: owner, reverse rollback at each position, zero token, exceptions, reentrant stop, retained revocation failures, retry, idempotent detach
+
+g++ event_runtime_policy_test.cpp sanitizer=False compile=0 run=0
+PASS event runtime timing/dead-owner policy (portable only)
+
+g++ fit_engine_test.cpp sanitizer=False compile=0 run=0
+PASS: 6110 policy assertions
+
+g++ hardening_test.cpp sanitizer=False compile=0 run=0
+PASS hardening policy: 104 policy cases + 100 concurrent gate runs
+
+g++ lifecycle_mock_test.cpp sanitizer=False compile=0 run=0
+PASS lifecycle adapter mock: 20 scenarios (no Win32/XAML execution)
+
+g++ ownership_mock_test.cpp sanitizer=False compile=0 run=0
+PASS ownership/rename adapter mock: conditional restore, unknown/bound values, partial writes, retry, deferred long-input restore (no Windows runtime)
+
+g++ priority_margin_test.cpp sanitizer=False compile=0 run=0
+PASS: 58221 priority/margin combinations and targeted measurement checks
+
+g++ process_shutdown_static_test.cpp sanitizer=False compile=0 run=0
+
+g++ profile_test.cpp sanitizer=False compile=0 run=0
+PASS: 8435 profile combinations + 17 targeted checks
+
+g++ refinement_test.cpp sanitizer=False compile=0 run=0
+PASS refinement: parsing, scoped root budgets, environment stability, retry, verification, 40,970 cap-restore checks and stage classification
+
+g++ rename_limit_test.cpp sanitizer=False compile=0 run=0
+16797702 rename policy cases passed
+
+g++ stability_test.cpp sanitizer=False compile=0 run=0
+PASS: 126482 stability assertions
+
+g++ weak_target_mock_test.cpp sanitizer=False compile=0 run=0
+PASS weak-target adapter mock: direct, marshaled, expired, disconnected, failing resolution and unsupported weak source
+
+clang++ config_mock_test.cpp sanitizer=False compile=0 run=0
+PASS actual configuration adapter mock: all 27 defaults and changed values, profile precedence, clamp, invalid decimal
+
+clang++ deferred_events_test.cpp sanitizer=False compile=0 run=0
+PASS deferred events: coalescing, nested drain, enqueue/update failure, retry, stop and retained delegate witness
+
+clang++ element_events_test.cpp sanitizer=False compile=0 run=0
+PASS ElementEvents: owner, reverse rollback at each position, zero token, exceptions, reentrant stop, retained revocation failures, retry, idempotent detach
+
+clang++ event_runtime_policy_test.cpp sanitizer=False compile=0 run=0
+PASS event runtime timing/dead-owner policy (portable only)
+
+clang++ fit_engine_test.cpp sanitizer=False compile=0 run=0
+PASS: 6110 policy assertions
+
+clang++ hardening_test.cpp sanitizer=False compile=0 run=0
+PASS hardening policy: 104 policy cases + 100 concurrent gate runs
+
+clang++ lifecycle_mock_test.cpp sanitizer=False compile=0 run=0
+PASS lifecycle adapter mock: 20 scenarios (no Win32/XAML execution)
+
+clang++ ownership_mock_test.cpp sanitizer=False compile=0 run=0
+PASS ownership/rename adapter mock: conditional restore, unknown/bound values, partial writes, retry, deferred long-input restore (no Windows runtime)
+
+clang++ priority_margin_test.cpp sanitizer=False compile=0 run=0
+PASS: 58221 priority/margin combinations and targeted measurement checks
+
+clang++ process_shutdown_static_test.cpp sanitizer=False compile=0 run=0
+
+clang++ profile_test.cpp sanitizer=False compile=0 run=0
+PASS: 8435 profile combinations + 17 targeted checks
+
+clang++ refinement_test.cpp sanitizer=False compile=0 run=0
+PASS refinement: parsing, scoped root budgets, environment stability, retry, verification, 40,970 cap-restore checks and stage classification
+
+clang++ rename_limit_test.cpp sanitizer=False compile=0 run=0
+16797702 rename policy cases passed
+
+clang++ stability_test.cpp sanitizer=False compile=0 run=0
+PASS: 126482 stability assertions
+
+clang++ weak_target_mock_test.cpp sanitizer=False compile=0 run=0
+PASS weak-target adapter mock: direct, marshaled, expired, disconnected, failing resolution and unsupported weak source
+
+clang++ event_runtime_policy_test.cpp sanitizer=True compile=0 run=0
+PASS event runtime timing/dead-owner policy (portable only)
+
+clang++ lifecycle_mock_test.cpp sanitizer=True compile=0 run=0
+PASS lifecycle adapter mock: 20 scenarios (no Win32/XAML execution)
+
+clang++ element_events_test.cpp sanitizer=True compile=0 run=0
+PASS ElementEvents: owner, reverse rollback at each position, zero token, exceptions, reentrant stop, retained revocation failures, retry, idempotent detach
+
+clang++ deferred_events_test.cpp sanitizer=True compile=0 run=0
+PASS deferred events: coalescing, nested drain, enqueue/update failure, retry, stop and retained delegate witness
+
+Additional exact production CleanupOwners mock after split: GCC compile=0 run=0; Clang compile=0 run=0; Clang ASan/UBSan compile=0 run=0. PASS 15 simulated outcomes each. Totals 32/32 portable compiler runs and 5/5 directed sanitizer runs. No native build asserted.
+Final Python static/packaging suite after split: 104/104 PASS (14.002s).

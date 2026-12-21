@@ -1,0 +1,37 @@
+Third Review Scheduling Hardening Candidate — 3.0.11 — 2026-12-13
+Baseline Developer ZIP SHA-256 ddd71d4cf1c24ed6a4499b6f7163bda24a98b6dc78dbc381ed02c32e718d145e
+Baseline Usuario ZIP SHA-256 240883e01a529ea4889615f74852d4cc9fe9e6b2c5cc1dfbf596e59483be6b44
+Baseline integrated source 6103223eed06440327808b72dbae1b7ae9959361ecf555f811280219fa9d607d
+Current integrated source 420707df2ee049b9139ddc103868aba1f46ed45ec17368be289387c1e18e3158
+Current probe policy src/EventRuntimePolicy.hpp 401323f1994181d7fd24d259f371169655849e769b7d014d171fd5fca4c07596
+
+Baseline: full Developer archive validated against inventory and deterministic build (175 members); public ZIP CRC and exact integrated source equality checked. Clean extraction, originals unmodified. No cumulative reconstruction needed.
+
+Change: retain deferred list-probe work during cooldown and early owner passes, use explicit Cancel/Wait/Bind policy; cancel on ineligible roots. Prevent loss of only timer and unconditional consumption before due. No changes to fitting, XAML adapters, recovery transport, unload policy, settings or image. 31 other src/experimental files byte-identical. Policy hash is included in probe inputs, hence new native qualification required; use this version instead of predecessor.
+
+Actual current executions:
+python -m unittest discover -s tests -p 'test_*.py' -q
+Ran 122 tests in 9.936s
+OK
+GCC and Clang C++23 -O2 -Wall -Wextra -Werror -pthread:
+event_runtime_policy_test: PASS event runtime timing/dead-owner policy (portable only), each compiler.
+owner_cleanup_mock_test: PASS production CleanupOwners: 16 simulated owner outcomes (no Win32/XAML execution), each compiler.
+Clang -O1 -g ASan/UBSan event_runtime_policy_test: PASS, exit 0.
+Four ordinary targeted C++ runs, one sanitizer run. Previous 32 ordinary and six sanitizer runs remain historical, not rerun wholesale. New policy asserts cover early pass before/at deadline, deferred before/at/after deadline and ineligible cancellation; Python contract verifies actual ScanRoots maintains timer work and does not clear pending unconditionally.
+Native runner exit 2: NOT_RUN: native Windows SDK and XAML runtime required.
+No new Windows compile, Explorer execution, CI, benchmark, author contact or screenshot. No remote action. Remaining risk: a persistent executable witness after owner death or unrecoverable live owner can block unload; no deliberate unsafe unloading or self-image retention. Maintainer guidance required for this tradeoff. See TEST_PLAN.md for single consolidated Windows round.
+
+
+Owner follow-up — 2026-12-15
+Owner reports all manual Windows qualification tasks completed. Original Before/After screenshots received and preserved unmodified in evidence/; Before SHA-256 8d9992517fff46bf3ac4f9d2f13b0bb8c51a559d5cf2e4b89e8bd48ff9d69b78 (752x271), After SHA-256 4bcc2cba528edb51276bbb79516930eb2432dcb2b45893971f0d5c55f7737ea1 (753x257).
+Native probe source input hashes: 10/10 match this candidate. MSVC compilation returned 3221225786 / 0xC000013A / STATUS_CONTROL_C_EXIT immediately after native_event_probe.cpp. No BUILD_PASS, executable hash, probe execution, N01-N10, delivery fence or RUN_PASS. Status: INTERRUPTED, not PASS. Full log in evidence/NATIVE_EVENT_PROBE_INTERRUPTED_2026-12-15.txt.
+GitHub PR #8629 read-only inspection: open Draft; head f37d76fdf508be5e38125f9168605e45ae0b92c8; current local source 420707df2ee049b9139ddc103868aba1f46ed45ec17368be289387c1e18e3158 is not pushed. Three CI runs on old head success; new candidate CI pending. No remote writes.
+See docs/WINDOWS_THIRD_REVIEW_EVIDENCE_2026-12-15.md and docs/SUBMISSION_HANDOFF.md.
+
+
+Owner follow-up — native event probe PASS — 2026-12-15
+The subsequent complete log supersedes the earlier interrupted attempt for the native-probe gate. BUILD_PASS, N01–N10, delivery fence, eight S_OK removal readbacks and RUN_PASS. Ten source hashes match the current candidate. Executable SHA-256 0eb8249f9ab92b710b9d2adfd1c5b519f31abe26170ada423cdd311977868770; log SHA-256 d699974a9ac7d5cafed2200a98256a00c33481dd793ed133f87d4576e875c390. The test is isolated and does not qualify Explorer/Windhawk runtime. Integrated runtime log, RAW screenshot URLs, author contact and lifetime decision remain pending.
+
+
+## Supersession — 17/12/2026
+The full Windhawk log for `420707df…` has been received. It does not pass the strict gate (17 empty dead owners misclassified in the first END; second END clean). See `docs/WINDOWS_RUNTIME_INTAKE_2026-12-17.md`. Current integrated source `1dc35efb20c31fcb30330ac1de659fe6f517170021403c27f4caf01eb6a916e7`; native probe inputs unchanged; focused retest pending. Earlier statements about the missing predecessor log are historical.

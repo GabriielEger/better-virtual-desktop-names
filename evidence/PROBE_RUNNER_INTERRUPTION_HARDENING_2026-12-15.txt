@@ -1,0 +1,19 @@
+Third-review native probe runner hardening — 2026-12-15
+
+Trigger: owner log reported process exit 3221225786 (0xC000013A, STATUS_CONTROL_C_EXIT) after compiler invocation. This is an interrupted child process, not a diagnostic proving a C++ source error.
+
+Change: tools/run_native_event_probe.py recognizes signed/unsigned 32-bit forms of the NTSTATUS and records BUILD_INTERRUPTED or RUN_INTERRUPTED. The harness returns 130, does not emit BUILD_PASS/RUN_PASS for the interrupted phase, and preserves the raw exit_code line. tools/verify_third_review_evidence.py rejects interrupted logs.
+
+Scope: developer qualification tooling and tests only. No changes to task-view-desktop-name-fixes.wh.cpp, src/, settings, or runtime behavior. The existing Windows attempt remains INTERRUPTED. Rerun the probe on the target Windows session; do not treat this change as native qualification.
+
+Portable validation performed in this cycle
+- `python -m unittest discover -s tests -p 'test_*.py' -q`: 123 tests PASS.
+- GCC C++23 suite: 16/16 `*_test.cpp` programs compiled and executed PASS (`-O2 -Wall -Wextra -Werror -pthread`). The orchestration command subsequently exceeded its outer execution budget during its second Python phase; the Python suite was run separately and passed.
+- A combined GCC+Clang orchestration attempt exceeded the outer execution budget during Clang compilation; no C++ assertion failure was reported. No Clang rerun is claimed in this cycle. Existing prior Clang/sanitizer evidence remains historical.
+- `tools/verify_release.py`: 180 files plus manifest PASS; deterministic integrated source check PASS. Developer archive: 181 members, CRC/SHA content check PASS. User archive: 6 files, internal SHA256SUMS verification PASS.
+- Developer and User archives contain byte-identical integrated `.wh.cpp` source SHA-256 `420707df2ee049b9139ddc103868aba1f46ed45ec17368be289387c1e18e3158`.
+- Native MSVC/XAML probe NOT_RUN in this Linux execution environment; the 15/12 Windows attempt remains INTERRUPTED.
+
+GitHub read-only status
+- PR #8629: open Draft; mergeable=true metadata; head f37d76fdf508be5e38125f9168605e45ae0b92c8.
+- Remote source blob b5719cc20b03322cb90afb5ae8ac45c62d17655f still contains RetainImageForOrphan/retainedImage and lacks PlanListProbe. PR body remains stale relative to the local 420707... candidate. No remote writes.

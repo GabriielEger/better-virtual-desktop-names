@@ -1,0 +1,10 @@
+Second Review Cleanup Candidate — resubmission evidence gate, 2026-12-13.
+Reference Developer ZIP SHA-256 6ebcd1aca8aea33b0d305e88d7d179152466efbb1d2d99c1aa4c5ff973995881; User ZIP SHA-256 83a33c161e109c91606424755247f854a0d723fa3a776fbcde541fcf5ce35433. Verified reference archive contents, manifest and deterministic source (156 members), exact source 90178d3d8a9b1f7137354d7968ca1de252f327596ce7cb2b6d84fbe96ff31a3f. No baseline reconstruction required (full ZIP).
+Native runner on this host: NOT_RUN: native Windows SDK and XAML runtime required. Exit 2. Linux x86-64; no Wine detected. No new Windows compilation or runtime test. Earlier owner/CI evidence not transferred.
+New offline evidence validation tests: 5/5 PASS, synthetic cases and historical log rejection; these are parser tests, not native evidence. Current gate unchanged. Runtime/probe and previous C++ tests unchanged; prior 32 portable and 5 sanitizer results remain historical, not rerun. No remote changes.
+Final Python suite: 109/109 PASS, 12.944 s.
+Compared reference and working tree: 3 additions, 9 modifications excluding manifest, 0 removals; 48 source/probe/build/C++ files identical.
+Added: ['EVIDENCIAS_RESUBMISSION_GATE.txt', 'tests/test_second_review_evidence.py', 'tools/verify_second_review_evidence.py']
+Changed: ['BUILD_STATUS.md', 'CHANGELOG.md', 'RELEASE_NOTES.md', 'START_HERE.md', 'TEST_PLAN.md', 'docs/OPERATIONAL_LIMITS.md', 'docs/SECOND_REVIEW_CLEANUP.md', 'docs/SUBMISSION_HANDOFF.md', 'docs/TRACEABILITY.md']
+Removed: []
+Reference User ZIP CRC and integrated source identity PASS.

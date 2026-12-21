@@ -1,0 +1,41 @@
+Native XAML event probe — not Explorer, not Windhawk runtime qualification
+Windows: Windows-11-10.0.26300-SP0 | machine: AMD64
+28dfc6bb30113e5bd3e17c52de28f2528be64d2588662823aa8b099644ef5adc  experimental/native_event_probe.cpp
+896d02473c776cb3d2217f80b55b6afbd3d029564d0a86011c61e190ab75552d  experimental/native_event_probe.manifest
+f7c6c641525fabb2d7349b96ef640122fa9d287dd97ee697a28885be58ee7da7  experimental/NativeElementEvents.hpp
+18d3d445541e3ed42f892a72947bb150da8b2d958ea61c05752daeb4b3aca6f4  experimental/ElementEvents.hpp
+dbbc461e329c95c7fca8a4723aff3c7e0675d523debd776c1d9df959cb52bffc  experimental/DeferredEvents.hpp
+4c8ad871568e0b846c4528503825e3f066e2cfc8721b0a9ccb560bfa70f8db8c  experimental/CallbackWitness.hpp
+04149caab816b9fb249e7d281a927bff125391bfd113f034cef77d656564c42b  experimental/NativeListEvents.hpp
+227b1b1d242dd84505f451f0a685cce4d8c290779f5cf2cb0c18a26abd14dfa6  experimental/recovery_probe.inc
+f8d8ee9d04ac7a5a6c95fd0de5136fb6e53691763cc4ea99e31e4aee925eed97  src/RecoveryTransport.inc
+401323f1994181d7fd24d259f371169655849e769b7d014d171fd5fca4c07596  src/EventRuntimePolicy.hpp
+SDK: C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\cppwinrt | compiler: C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.52.37025\bin\HostX64\x64\cl.exe | target: x64
+Toolchain origin: C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\Tools\VsDevCmd.bat
+$ "C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.52.37025\bin\HostX64\x64\cl.exe" /nologo /std:c++20 /EHsc /W4 /utf-8 /DUNICODE /D_UNICODE "/IC:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\cppwinrt" "/Fe:C:\Workspace\Temp\tvpro-native-probe-o7bl6uqy\native_event_probe.exe" "/Fo:C:\Workspace\Temp\tvpro-native-probe-o7bl6uqy\probe.obj" "C:\Workspace\Better_Virtual_Desktop_Names_3.0.11\experimental\native_event_probe.cpp" /link /SUBSYSTEM:CONSOLE /MANIFEST:EMBED "/MANIFESTINPUT:C:\Workspace\Better_Virtual_Desktop_Names_3.0.11\experimental\native_event_probe.manifest" windowsapp.lib user32.lib ole32.lib
+native_event_probe.cpp
+
+exit_code=0
+BUILD_PASS exe_sha256=0eb8249f9ab92b710b9d2adfd1c5b519f31abe26170ada423cdd311977868770
+$ "C:\Workspace\Temp\tvpro-native-probe-o7bl6uqy\native_event_probe.exe"
+PASS N01 native subscriptions: 8 delegates
+PASS N02 Loaded and SizeChanged for both controls
+N03 early_label_text=10 early_editor_text=2
+N03 label_text_passes=1 editor_text_passes=1
+PASS N03 text callbacks and deferred text work for both controls
+PASS N04 unload/reload without duplicate subscriptions
+PASS delivery fence while delegates retained
+N05 event=0 label_hresult=0x00000000 editor_hresult=0x00000000
+N05 event=1 label_hresult=0x00000000 editor_hresult=0x00000000
+N05 event=2 label_hresult=0x00000000 editor_hresult=0x00000000
+N05 event=3 label_hresult=0x00000000 editor_hresult=0x00000000
+PASS N05 synchronous owner-thread detach, HRESULTs and delegate witnesses
+PASS N06 no raw callbacks or deferred work after detach
+PASS N07 private endpoint and XAML host disposed
+PASS N08 weak source expiry without retained delegates
+PASS N09 narrow ListView container events and revocation
+PASS N10 live-owner recovery bridge and synchronous private barrier
+PASS NATIVE EVENT PROBE (isolated process only; NOT Explorer qualification)
+
+exit_code=0
+RUN_PASS

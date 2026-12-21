@@ -1,0 +1,14 @@
+2026-12-11 — Gate P1 confirmado pelo proprietário.
+Manifesto e montagem aprovados; fontes, ferramentas, testes e código integrado idênticos ao pacote de retomada.
+Rascunho reproduzido exatamente; settings/runtime idênticos.
+SHA-256 baseline: ad9d1cb082dac09a50776a786cd5bae645625ac63ce0657e4081c30b45bc98d1
+SHA-256 rascunho: 8f5af83edf4b640bfa543ed9c0d53486c285ccb6a97549aa84bf5230a21b2207
+Windows: NOT_RUN=56; validação estrutural somente.
+ID: busca web inconclusiva; consultas diretas indisponíveis, DNS do ambiente sem acesso.
+Nenhuma operação remota ou compilação Windows/CI realizada.
+
+.....................................................................
+----------------------------------------------------------------------
+Ran 69 tests in 4.823s
+
+OK

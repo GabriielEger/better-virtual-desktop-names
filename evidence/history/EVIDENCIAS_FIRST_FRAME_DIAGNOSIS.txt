@@ -1,0 +1,13 @@
+Baseline Developer SHA-256 67cd7685cf569d876eaf2de9f168e00a1f9fe383d8db3bd6bfd1f4c7f630f5eb
+Baseline User SHA-256 98baa0f7fd5e1e50896324a6ed2d4cec85e8f073fb6fc1a34df4db2819a68739
+Baseline manifest and User checksums PASS; CRC PASS, integrated sources equal.
+Candidate source SHA-256 7c79be3a1b2002df857ae3b5eb236e0e91cfa90b6ece430f219c1ea20f6c5f0c
+GCC and Clang: event_runtime_policy, lifecycle_mock, process_shutdown_static PASS (3 each); initial mock static audit missing new globals, corrected and rerun. ASan/UBSan event_runtime_policy PASS.
+Python: initial 100 test run had two obsolete structural contracts; corrected. Final run recorded below.
+Windows integrated NOT_RUN; optional PDB candidates not verified in Windows. Probe source unchanged. No remote writes.
+----------------------------------------------------------------------
+Ran 100 tests in 18.085s
+
+OK
+
+Final static-storage test rerun under GCC and Clang after adding ABI validation: PASS.

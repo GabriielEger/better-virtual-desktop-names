@@ -1,0 +1,156 @@
+Runtime Transition 03 — actual local execution evidence — 2026-12-11
+Baseline developer ZIP SHA-256: f23da650834d0e2205a1796c37b0131ce48d99772518568e72a4de572b89c1ea
+Baseline user ZIP SHA-256: 7f98aa0f20ce31f7bab671f41efefd41ea068df1bb6fc0cb4887887b696dac9b
+Candidate source SHA-256: 0093917d4a3a7cb25134412ddd93fafe591580cad6fa7d0022536a534bcd9cac
+Environment: Linux-6.18.64-x86_64-with-glibc2.41
+g++ (Debian 14.2.0-19) 14.2.0
+clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)
+Baseline ZIP CRC, per-file manifests and source identity PASS before editing. No reconstruction needed.
+Changed files (excludes regenerated manifest):
+BUILD_STATUS.md
+CHANGELOG.md
+RELEASE_NOTES.md
+START_HERE.md
+TEST_PLAN.md
+docs/AI_REVIEW_PR_8629.md
+docs/ARCHITECTURE.md
+docs/OPERATIONAL_LIMITS.md
+docs/PR_DESCRIPTION_TEMPLATE.md
+docs/RELEASE.md
+docs/TRACEABILITY.md
+docs/WINDOWS_BASELINE_OWNER_REPORT_2026-12-11.md
+src/HardeningPolicy.hpp
+src/Lifecycle.inc
+src/ProcessShutdownAudit.inc
+task-view-desktop-name-fixes.wh.cpp
+tests/hardening_test.cpp
+tests/lifecycle_mock_test.cpp
+tests/process_shutdown_static_test.cpp
+tests/test_ci_symbol_targets.py
+tests/test_hardening_contract.py
+tests/test_process_shutdown_contract.py
+tests/test_rc_contract.py
+tests/test_review_runtime.py
+Added files (before this evidence file):
+docs/RUNTIME_TRANSITION_03.md
+Removed files: none
+Only changed source modules: src/HardeningPolicy.hpp, src/Lifecycle.inc, src/ProcessShutdownAudit.inc
+All other src files byte-identical to baseline; source integrated deterministically.
+Earlier development checks exposed a missing HMODULE declaration and stale static-test assumptions. Corrected and retested.
+Python final run:
+...............................................................................
+----------------------------------------------------------------------
+Ran 79 tests in 7.871s
+
+OK
+
+Portable C++: -std=c++23 -O2 -Wall -Wextra -Werror -pthread, compiled and executed:
+PASS g++ tests/lifecycle_mock_test.cpp
+PASS g++ tests/fit_engine_test.cpp
+PASS g++ tests/hardening_test.cpp
+PASS g++ tests/process_shutdown_static_test.cpp
+PASS g++ tests/config_mock_test.cpp
+PASS g++ tests/priority_margin_test.cpp
+PASS g++ tests/profile_test.cpp
+PASS g++ tests/refinement_test.cpp
+PASS g++ tests/rename_limit_test.cpp
+PASS g++ tests/stability_test.cpp
+PASS g++ tests/weak_target_mock_test.cpp
+PASS g++ tests/ownership_mock_test.cpp
+PASS clang++ tests/fit_engine_test.cpp
+PASS clang++ tests/hardening_test.cpp
+PASS clang++ tests/lifecycle_mock_test.cpp
+PASS clang++ tests/config_mock_test.cpp
+PASS clang++ tests/process_shutdown_static_test.cpp
+PASS clang++ tests/profile_test.cpp
+PASS clang++ tests/priority_margin_test.cpp
+PASS clang++ tests/refinement_test.cpp
+PASS clang++ tests/rename_limit_test.cpp
+PASS clang++ tests/ownership_mock_test.cpp
+PASS clang++ tests/stability_test.cpp
+PASS clang++ tests/weak_target_mock_test.cpp
+
+clang++_config_mock_test.log
+PASS actual configuration adapter mock: all 27 defaults and changed values, profile precedence, clamp, invalid decimal
+
+clang++_fit_engine_test.log
+PASS: 6110 policy assertions
+
+clang++_hardening_test.log
+PASS hardening policy: 104 policy cases + 100 concurrent gate runs
+
+clang++_lifecycle_mock_test.log
+PASS lifecycle adapter mock: 16 scenarios (no Win32/XAML execution)
+
+clang++_ownership_mock_test.log
+PASS ownership/rename adapter mock: conditional restore, unknown/bound values, partial writes, retry, deferred long-input restore (no Windows runtime)
+
+clang++_priority_margin_test.log
+PASS: 58221 priority/margin combinations and targeted measurement checks
+
+clang++_process_shutdown_static_test.log
+
+clang++_profile_test.log
+PASS: 8435 profile combinations + 17 targeted checks
+
+clang++_refinement_test.log
+PASS refinement: parsing, scoped root budgets, environment stability, retry, verification, 40,970 cap-restore checks and stage classification
+
+clang++_rename_limit_test.log
+16797702 rename policy cases passed
+
+clang++_stability_test.log
+PASS: 126482 stability assertions
+
+clang++_weak_target_mock_test.log
+PASS weak-target adapter mock: direct, marshaled, expired, disconnected, failing resolution and unsupported weak source
+
+g++_config_mock_test.log
+PASS actual configuration adapter mock: all 27 defaults and changed values, profile precedence, clamp, invalid decimal
+
+g++_fit_engine_test.log
+PASS: 6110 policy assertions
+
+g++_hardening_test.log
+PASS hardening policy: 104 policy cases + 100 concurrent gate runs
+
+g++_lifecycle_mock_test.log
+PASS lifecycle adapter mock: 16 scenarios (no Win32/XAML execution)
+
+g++_ownership_mock_test.log
+PASS ownership/rename adapter mock: conditional restore, unknown/bound values, partial writes, retry, deferred long-input restore (no Windows runtime)
+
+g++_priority_margin_test.log
+PASS: 58221 priority/margin combinations and targeted measurement checks
+
+g++_process_shutdown_static_test.log
+
+g++_profile_test.log
+PASS: 8435 profile combinations + 17 targeted checks
+
+g++_refinement_test.log
+PASS refinement: parsing, scoped root budgets, environment stability, retry, verification, 40,970 cap-restore checks and stage classification
+
+g++_rename_limit_test.log
+16797702 rename policy cases passed
+
+g++_stability_test.log
+PASS: 126482 stability assertions
+
+g++_weak_target_mock_test.log
+PASS weak-target adapter mock: direct, marshaled, expired, disconnected, failing resolution and unsupported weak source
+
+san_hardening_test.log
+PASS hardening policy: 104 policy cases + 100 concurrent gate runs
+
+san_lifecycle_mock_test.log
+PASS lifecycle adapter mock: 16 scenarios (no Win32/XAML execution)
+
+san_process_shutdown_static_test.log
+
+Targeted sanitizer runs (3 programs; Clang -std=c++23 -O1 -g -Wall -Wextra -Werror -pthread -fsanitize=address,undefined -fno-omit-frame-pointer):
+PASS sanitizer tests/process_shutdown_static_test.cpp
+PASS sanitizer tests/hardening_test.cpp
+PASS sanitizer tests/lifecycle_mock_test.cpp
+
+No Windows/ARM64 integrated compile or runtime executed. Existing Windows baseline 7/7 is owner-reported; all transition gates NOT_RUN. No event handlers added; actual synchronous revocation not implemented or qualified. No remote changes.

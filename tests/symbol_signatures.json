@@ -1,0 +1,14 @@
+{
+  "NativeHooks.inc": [
+    "public: long __cdecl DirectUI::DesktopWindowXamlSourceGenerated::get_Content(struct Windows::UI::Xaml::IUIElement * *)",
+    "private: virtual long __cdecl ctl::interface_forwarder<struct Windows::UI::Xaml::Hosting::IDesktopWindowXamlSource,class DirectUI::DesktopWindowXamlSourceGenerated>::get_Content(struct Windows::UI::Xaml::IUIElement * *)",
+    "private: virtual long __cdecl ctl::interface_forwarder<struct Windows::UI::Xaml::Hosting::IDesktopWindowXamlSource,class DirectUI::DesktopWindowXamlSourceGenerated>::put_Content(struct Windows::UI::Xaml::IUIElement *)",
+    "public: long __cdecl DirectUI::XamlRootGenerated::get_Content(struct Windows::UI::Xaml::IUIElement * *)",
+    "private: virtual long __cdecl ctl::interface_forwarder<struct Windows::UI::Xaml::IXamlRoot,class DirectUI::XamlRootGenerated>::get_Content(struct Windows::UI::Xaml::IUIElement * *)"
+  ],
+  "Lifecycle.inc": [
+    "public: virtual long __cdecl TaskViewHost::Show(struct IImmersiveMonitorManager *,struct IImmersiveMonitor *,enum ALL_UP_VIEW_FLAGS)",
+    "public: virtual long __cdecl XamlGamingTaskViewHost::Show(struct IImmersiveMonitorManager *,struct IImmersiveMonitor *,enum ALL_UP_VIEW_FLAGS)",
+    "public: virtual long __cdecl VirtualDesktopSwitcherHost::Show(struct IImmersiveMonitor *,enum VIRTUAL_DESKTOP_SWITCHER_INVOKE_DETAILS)"
+  ]
+}

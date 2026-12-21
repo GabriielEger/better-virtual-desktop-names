@@ -1,0 +1,13 @@
+2026-12-11 — Probe qualification correction
+Source baseline: Windows Qualification Kit; archive CRC and SHA-256 checked; production source identical to T03.
+Microsoft reference: https://learn.microsoft.com/en-us/windows/uwp/cpp-and-winrt-apis/faq (GetCurrentTime macro collision).
+N03: separate deferred text evidence; N04: delegate count after reload; N05: verify pending posted work immediately before detach; N06: snapshot at successful detach; WM_QUIT unexpected fails.
+No Windows SDK or XAML runtime in current Linux environment; N01–N07 and T03 runtime NOT_RUN. Production integration and unload contract remain open.
+
+Python full suite: 96/96 PASS; three new structural regressions. The checks are not native execution. No production C++ module changed; previous portable results not rerun.
+Actual native runner preflight on Linux: exit 2, NOT_RUN (Windows SDK/XAML runtime required). No native evidence file or PASS generated.
+................................................................................................
+----------------------------------------------------------------------
+Ran 96 tests in 9.330s
+
+OK

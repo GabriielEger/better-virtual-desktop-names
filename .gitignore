@@ -1,0 +1,45 @@
+# Local-only archives, historical zips, and OneDrive scratch
+_local_archive/
+workspace_dev/
+
+# Build, release, and packaging outputs
+dist/
+release/
+bin/
+obj/
+TestResults/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Compiled C++ test binaries and build artifacts
+*.exe
+*.obj
+*.o
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.out
+
+# Temporary files, backups, and logs
+*.tmp
+*.bak
+*.log
+
+# Editor and OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
