@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  hygiene:
+    name: Hygiene, Privacy & Version Sync
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LANG: en_US.UTF-8
+      LC_ALL: en_US.UTF-8
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Run deterministic repository audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/audit_repo.py
+          python build.py
+          python tools/verify_release.py
+
+  verify:
+    name: Build, Tests & Packager (${{ matrix.os }})
+    needs: hygiene
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Verify deterministic build and manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          python build.py
+          python tools/verify_release.py
+
+      - name: Run Python regression suite
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -v
+
+      - name: Run portable C++23 tests (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tests/run_tests.py
+
+      - name: Test release packager and SHA256SUMS.txt in temp dir
+        shell: bash
+        run: |
+          set -euo pipefail
+          TMP_DIST="$(mktemp -d)"
+          trap 'rm -rf "$TMP_DIST"' EXIT
+          python tools/package_release.py --output-dir "$TMP_DIST"
+          (cd "$TMP_DIST" && sha256sum -c SHA256SUMS.txt)
